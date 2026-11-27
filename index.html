@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار أفعال A1 - إعداد علي خليل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c1: 124, 58, 237;
+    --c2: 37, 99, 235;
+    --c3: 56, 189, 248;
+    --c4: 232, 121, 249;
+    --c5: 139, 92, 246;
+    --d1: 19, 14, 46;
+    --d2: 30, 27, 75;
+    --d3: 49, 16, 94;
+    --bg1: 27, 16, 66;
+    --bg2: 13, 8, 38;
+    --bg3: 5, 3, 17;
+    --bg-dark: rgb(var(--bg2));
+    --primary-purple: rgb(var(--c1));
+    --primary-blue: rgb(var(--c2));
+    --neon-cyan: rgb(var(--c3));
+    --neon-pink: rgb(var(--c4));
+    --card-bg: rgba(var(--d1), 0.78);
+    --border-glow: rgba(var(--c5), 0.45);
+    --success: #10b981;
+    --error: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    background: radial-gradient(ellipse at top, rgb(var(--bg1)) 0%, rgb(var(--bg2)) 50%, rgb(var(--bg3)) 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated Nebula & Starfield Canvas */
+  #starfield {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .nebula-overlay {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(var(--c1), 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(var(--c2), 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(var(--c4), 0.08) 0%, transparent 60%);
+    filter: blur(30px);
+    animation: nebulaPulse 10s ease-in-out infinite alternate;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @keyframes nebulaPulse {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.75; }
+    100% { transform: scale(1.08) translate(-15px, 15px); opacity: 1; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 25px 18px 60px;
+  }
+
+  /* Header Section */
+  .site-header {
+    text-align: center;
+    padding: 25px 20px;
+    margin-bottom: 28px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(var(--d2), 0.75), rgba(var(--d3), 0.75));
+    border: 1.5px solid rgba(var(--c5), 0.4);
+    box-shadow: 0 0 35px rgba(var(--c1), 0.35), inset 0 0 25px rgba(var(--c3), 0.15);
+    backdrop-filter: blur(12px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Glowing Animated Title */
+  .main-title {
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, rgb(var(--c3)), rgb(var(--c4)), rgb(var(--c5)), rgb(var(--c3)));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShine 4s linear infinite, textGlow 2.5s ease-in-out infinite alternate;
+    margin-bottom: 12px;
+  }
+
+  @keyframes gradientShine {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  @keyframes textGlow {
+    0% { filter: drop-shadow(0 0 8px rgba(var(--c3), 0.65)) drop-shadow(0 0 18px rgba(var(--c5), 0.55)); }
+    100% { filter: drop-shadow(0 0 16px rgba(var(--c4), 0.9)) drop-shadow(0 0 30px rgba(var(--c2), 0.85)); }
+  }
+
+  /* Waving German Flag Centered Below Title */
+  .flag-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 4px 0 16px;
+  }
+
+  .german-flag-box {
+    position: relative;
+    width: 84px;
+    height: 50px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 206, 0, 0.5), 0 4px 12px rgba(0,0,0,0.6);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    animation: flagWave 2.8s ease-in-out infinite;
+    transform-origin: center center;
+  }
+
+  .german-flag {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .flag-black { flex: 1; background: #111111; }
+  .flag-red { flex: 1; background: #dd0000; }
+  .flag-gold { flex: 1; background: #ffce00; }
+
+  .flag-shine {
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    transform: skewX(-25deg);
+    animation: flagShineMove 3s infinite ease-in-out;
+  }
+
+  @keyframes flagWave {
+    0%, 100% { transform: perspective(200px) rotateY(0deg) skewY(0deg); }
+    25% { transform: perspective(200px) rotateY(-12deg) skewY(2deg); }
+    75% { transform: perspective(200px) rotateY(10deg) skewY(-2deg); }
+  }
+
+  @keyframes flagShineMove {
+    0% { left: -120%; }
+    55%, 100% { left: 160%; }
+  }
+
+  /* Glowing Rights Box */
+  .rights-box {
+    position: relative;
+    margin: 4px auto 0;
+    padding: 14px 20px;
+    border-radius: 16px;
+    background: rgba(var(--d1), 0.9);
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    z-index: 1;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(var(--c1), 0.45);
+  }
+
+  .rights-box::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 18px;
+    padding: 2px;
+    background: linear-gradient(90deg, rgb(var(--c3)), rgb(var(--c5)), rgb(var(--c4)), rgb(var(--c2)), rgb(var(--c3)));
+    background-size: 300% 300%;
+    animation: borderFlow 3.5s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @keyframes borderFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  .author-badge {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #e0e7ff;
+    padding: 4px 10px;
+    background: rgba(var(--c1), 0.25);
+    border-radius: 10px;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 7px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(var(--c2), 0.35), rgba(var(--c1), 0.35));
+    border: 1px solid rgba(var(--c5), 0.45);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .social-link:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 18px rgba(var(--c3), 0.8);
+    border-color: rgb(var(--c3));
+  }
+
+  .social-icon {
+    width: 22px;
+    height: 22px;
+    animation: iconPulseGlow 2s infinite alternate;
+  }
+
+  @keyframes iconPulseGlow {
+    0% { filter: drop-shadow(0 0 3px rgb(var(--c3))); transform: scale(1); }
+    100% { filter: drop-shadow(0 0 10px rgb(var(--c4))); transform: scale(1.13); }
+  }
+
+  /* Lesson Grid View */
+  .section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    background: rgba(var(--d2), 0.65);
+    border: 1px solid rgba(var(--c5), 0.35);
+  }
+
+  .section-bar h2 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #c4b5fd;
+  }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+  }
+
+  .lesson-card {
+    background: linear-gradient(145deg, rgba(var(--d2), 0.88), rgba(var(--d3), 0.85));
+    border: 1.5px solid rgba(var(--c5), 0.4);
+    border-radius: 18px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+  }
+
+  .lesson-card:hover {
+    transform: translateY(-5px);
+    border-color: rgb(var(--c3));
+    box-shadow: 0 10px 28px rgba(var(--c1), 0.45), 0 0 15px rgba(var(--c3), 0.4);
+  }
+
+  .lesson-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .lesson-num {
+    background: linear-gradient(90deg, rgb(var(--c2)), rgb(var(--c1)));
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(var(--c1), 0.5);
+  }
+
+  .lesson-score-badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+
+  .lesson-verbs-title {
+    font-family: 'Poppins', 'Cairo', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: rgb(var(--c3));
+    margin-bottom: 6px;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .lesson-verbs-ar {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  /* Quiz Area */
+  .hidden { display: none !important; }
+
+  .quiz-panel {
+    background: linear-gradient(145deg, rgba(var(--d2), 0.92), rgba(var(--d3), 0.9));
+    border: 1.5px solid rgba(var(--c5), 0.5);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(var(--c1), 0.3);
+    backdrop-filter: blur(12px);
+  }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(var(--c5), 0.25);
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 0.98rem;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, rgb(var(--c2)), rgb(var(--c1)));
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(var(--c1), 0.45);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(var(--c3), 0.6);
+  }
+
+  .btn-secondary {
+    background: rgba(51, 65, 85, 0.7);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+  }
+  .btn-secondary:hover {
+    background: rgba(71, 85, 105, 0.9);
+  }
+
+  .de-text {
+    font-family: 'Poppins', sans-serif;
+    direction: ltr;
+    unicode-bidi: isolate;
+    color: #e0f2fe;
+  }
+
+  /* Progress Bar */
+  .progress-container {
+    width: 100%;
+    height: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid rgba(var(--c5), 0.3);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, rgb(var(--c3)), rgb(var(--c5)), rgb(var(--c4)));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* Question Box */
+  .q-type-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    background: rgba(var(--c3), 0.18);
+    color: rgb(var(--c3));
+    border: 1px solid rgba(var(--c3), 0.4);
+    margin-bottom: 12px;
+  }
+
+  .q-prompt {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #f1f5f9;
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+
+  .q-sentence-box {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1.5px solid rgba(var(--c5), 0.45);
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 18px;
+  }
+
+  /* True / False Options */
+  .tf-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .tf-btn {
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px solid rgba(var(--c5), 0.4);
+    background: rgba(var(--d2), 0.7);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .tf-btn:hover {
+    border-color: rgb(var(--c3));
+    background: rgba(var(--c2), 0.35);
+  }
+
+  .tf-btn.selected {
+    border-color: rgb(var(--c3));
+    background: rgba(var(--c2), 0.5);
+    box-shadow: 0 0 15px rgba(var(--c3), 0.4);
+  }
+
+  /* Word Bank for Sentence Ordering */
+  .word-bank, .answer-dropzone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 56px;
+    padding: 12px;
+    border-radius: 14px;
+    direction: ltr;
+    margin-bottom: 14px;
+  }
+
+  .answer-dropzone {
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px dashed rgba(var(--c3), 0.55);
+  }
+
+  .word-bank {
+    background: rgba(var(--d2), 0.55);
+    border: 1px solid rgba(var(--c5), 0.3);
+  }
+
+  .word-chip {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgb(var(--c2)), rgb(var(--c1)));
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+    transition: transform 0.15s;
+  }
+
+  .word-chip:hover {
+    transform: scale(1.06);
+  }
+
+  /* Text Input */
+  .answer-input {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 14px;
+    border: 2px solid rgba(var(--c5), 0.55);
+    background: rgba(var(--d1), 0.9);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    direction: ltr;
+    text-align: left;
+    outline: none;
+    margin-bottom: 12px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  .answer-input:focus {
+    border-color: rgb(var(--c3));
+    box-shadow: 0 0 18px rgba(var(--c3), 0.45);
+  }
+
+  /* Feedback Notification & Detailed Correction Box */
+  .feedback-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-top: 16px;
+    animation: popIn 0.3s ease;
+  }
+
+  .feedback-banner.correct {
+    background: rgba(16, 185, 129, 0.22);
+    border: 2px solid #10b981;
+    color: #6ee7b7;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+  }
+
+  .feedback-banner.wrong {
+    background: rgba(239, 68, 68, 0.22);
+    border: 2px solid #ef4444;
+    color: #fca5a5;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+  }
+
+  .correction-box {
+    margin-top: 12px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: rgba(127, 29, 29, 0.32);
+    border: 1.5px solid rgba(248, 113, 113, 0.65);
+    color: #fee2e2;
+    line-height: 1.8;
+    animation: popIn 0.35s ease;
+  }
+
+  .correction-box h4 {
+    color: #fda4af;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
+  .correction-box ul {
+    padding-right: 20px;
+    margin-bottom: 10px;
+  }
+
+  .correct-sentence-display {
+    background: rgba(15, 23, 42, 0.85);
+    padding: 10px 14px;
+    border-radius: 10px;
+    border-right: 4px solid rgb(var(--c3));
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: rgb(var(--c3));
+    direction: ltr;
+    text-align: left;
+    margin-top: 6px;
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Result Screen */
+  .result-box {
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(var(--c1), 0.45), rgba(var(--c2), 0.35));
+    border: 4px solid rgb(var(--c3));
+    box-shadow: 0 0 35px rgba(var(--c3), 0.6);
+  }
+
+  .score-num {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .score-total {
+    font-size: 1rem;
+    color: #bae6fd;
+    font-weight: 700;
+  }
+
+  /* Theme switcher */
+  .theme-fab {
+    position: fixed; top: 12px; left: 12px; z-index: 50;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px solid rgba(var(--c3), 0.6);
+    background: rgba(var(--d1), 0.9);
+    color: #fff; font-size: 1.15rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 14px rgba(var(--c1), 0.55);
+    backdrop-filter: blur(8px);
+  }
+  .theme-fab:hover { transform: scale(1.08); }
+  .theme-panel {
+    position: fixed; top: 60px; left: 12px; z-index: 50;
+    width: 270px; max-width: calc(100vw - 24px);
+    padding: 12px; border-radius: 16px;
+    background: rgba(var(--d1), 0.96);
+    border: 1.5px solid rgba(var(--c5), 0.5);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    display: none; grid-template-columns: repeat(5, 1fr); gap: 10px 4px;
+  }
+  .theme-panel.open { display: grid; }
+  .theme-opt {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    background: none; border: none; cursor: pointer; color: #cbd5e1;
+    font-family: inherit; font-size: 0.68rem; font-weight: 700;
+  }
+  .theme-dot {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.35);
+  }
+  .theme-opt.active .theme-dot { border-color: #fff; box-shadow: 0 0 10px #fff; }
+</style>
+</head>
+<body>
+
+<button class="theme-fab" id="themeFab" title="تغيير الألوان" aria-label="تغيير ألوان الموقع">🎨</button>
+<div class="theme-panel" id="themePanel"></div>
+
+<canvas id="starfield"></canvas>
+<div class="nebula-overlay"></div>
+
+<div class="container">
+  <!-- Header -->
+  <header class="site-header">
+    <h1 class="main-title">اختبار افعال A1</h1>
+
+    <!-- Waving German Flag Centered Below Title -->
+    <div class="flag-wrapper">
+      <div class="german-flag-box" title="Deutschland">
+        <div class="german-flag">
+          <div class="flag-black"></div>
+          <div class="flag-red"></div>
+          <div class="flag-gold"></div>
+        </div>
+        <div class="flag-shine"></div>
+      </div>
+    </div>
+
+    <!-- Glowing Rights Box -->
+    <div class="rights-box">
+      <span class="author-badge">إعداد علي خليل</span>
+
+      <a href="https://t.me/ss4ee1" target="_blank" rel="noopener" class="social-link">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="#38bdf8">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>قروب التليجرام ss4ee1</span>
+      </a>
+
+      <a href="https://www.tiktok.com/@eezuui" target="_blank" rel="noopener" class="social-link">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="#f43f5e">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+        <span>تيكتوك eezuui</span>
+      </a>
+
+      <a href="https://www.instagram.com/eezuui" target="_blank" rel="noopener" class="social-link">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="#e879f9">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>انستگرام eezuui</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main View: قائمة الاختبارات (25 Lessons) -->
+  <section id="lessonsListView">
+    <div class="section-bar">
+      <h2>📚 قائمة الاختبارات (25 درساً - مطابقة للملزمة)</h2>
+      <span style="color:#94a3b8; font-weight:700;">اختر الدرس للبدء بالاختبار التفاعلي فوراً</span>
+    </div>
+    <div class="lessons-grid" id="lessonsGrid"></div>
+  </section>
+
+  <!-- Direct Quiz View -->
+  <section id="lessonActiveView" class="hidden">
+    <div class="quiz-panel">
+      <div class="quiz-header">
+        <div>
+          <span class="lesson-num" id="activeLessonBadge">الدرس 1</span>
+          <h2 id="activeLessonHeading" style="margin-top:8px; font-size:1.3rem; color:#e0e7ff;"></h2>
+        </div>
+        <div>
+          <button class="btn btn-secondary" onclick="backToLessons()">↩ قائمة الاختبارات</button>
+        </div>
+      </div>
+
+      <!-- Interactive Quiz Container -->
+      <div id="quizQuestionArea">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-weight:800; color:#cbd5e1;">
+          <span id="qCounterText">السؤال 1 من 10</span>
+          <span id="liveScoreText" style="color:rgb(var(--c3));">النقاط: 0</span>
+        </div>
+        <div class="progress-container">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="questionContent"></div>
+
+        <!-- Feedback & Strict Correction Area -->
+        <div id="feedbackContainer"></div>
+
+        <!-- Action Buttons -->
+        <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="checkBtn" onclick="checkCurrentAnswer()">✔️ تحقق من الإجابة</button>
+          <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">التالي ⬅️</button>
+        </div>
+      </div>
+
+      <!-- Final Score Screen -->
+      <div id="quizResultArea" class="hidden result-box">
+        <div class="score-circle">
+          <span class="score-num" id="finalScoreNum">100</span>
+          <span class="score-total">من 100</span>
+        </div>
+        <h2 id="resultTitle" style="font-size:1.7rem; margin-bottom:10px; color:rgb(var(--c3));">أحسنت!</h2>
+        <p id="resultSubtitle" style="font-size:1.1rem; color:#cbd5e1; margin-bottom:24px; font-weight:700;"></p>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="restartCurrentLesson()">🔄 إعادة الاختبار</button>
+          <button class="btn btn-secondary" onclick="backToLessons()">📚 العودة إلى قائمة الاختبارات</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ==========================================
+// 1. STARFIELD & NEBULA BACKGROUND ANIMATION
+// ==========================================
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 160; i++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.9 + 0.3,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: (Math.random() - 0.5) * 0.25,
+    alpha: Math.random(),
+    dAlpha: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
+    color: ['#ffffff', '#bae6fd', '#e9d5ff', '#fbcfe8'][Math.floor(Math.random() * 4)]
+  });
+}
+
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const s of stars) {
+    s.x += s.vx;
+    s.y += s.vy;
+    if (s.x < 0) s.x = canvas.width;
+    if (s.x > canvas.width) s.x = 0;
+    if (s.y < 0) s.y = canvas.height;
+    if (s.y > canvas.height) s.y = 0;
+
+    s.alpha += s.dAlpha;
+    if (s.alpha <= 0.15 || s.alpha >= 1) s.dAlpha *= -1;
+
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.color;
+    ctx.globalAlpha = s.alpha;
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = s.color;
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur = 0;
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+// ==========================================
+// 2. SOUND EFFECTS (WEB AUDIO API)
+// ==========================================
+let audioCtx = null;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) audioCtx = new AudioContextClass();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playCorrectSound() {
+  ensureAudio();
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc1.type = 'sine';
+  osc2.type = 'triangle';
+  osc1.frequency.setValueAtTime(523.25, now);
+  osc1.frequency.setValueAtTime(659.25, now + 0.1);
+  osc2.frequency.setValueAtTime(783.99, now + 0.2);
+  gain.gain.setValueAtTime(0.22, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+  osc1.connect(gain);
+  osc2.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc1.start(now);
+  osc2.start(now + 0.15);
+  osc1.stop(now + 0.55);
+  osc2.stop(now + 0.55);
+}
+
+function playWrongSound() {
+  ensureAudio();
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(220, now);
+  osc.frequency.linearRampToValueAtTime(140, now + 0.35);
+  gain.gain.setValueAtTime(0.2, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.4);
+}
+
+// ==========================================
+// 3. 25-LESSON A1 VERBS DATASET (EXTRACTED FROM THE BOOKLET, ONE LESSON PER PAGE)
+// ==========================================
+const lessonsData = [
+  {
+    id: 1,
+    verbs: [
+      {
+        inf: "sein", ar: "يكون (فعل الكينونة)",
+        rows: [
+          { p: "ich", v: "bin", de: "Ich bin Student aus dem Irak.", ar: "أنا طالب من العراق." },
+          { p: "du", v: "bist", de: "Du bist sehr fleißig.", ar: "أنت مجتهد جداً." },
+          { p: "er/sie/es", v: "ist", de: "Er ist mein bester Freund.", ar: "هو أفضل صديق لي." },
+          { p: "wir", v: "sind", de: "Wir sind heute zu Hause.", ar: "نحن اليوم في المنزل." },
+          { p: "ihr", v: "seid", de: "Ihr seid pünktlich da.", ar: "أنتم هنا في الوقت المحدد." },
+          { p: "sie/Sie", v: "sind", de: "Sie sind sehr freundlich.", ar: "حضرتك لطيف جداً / هم لطفاء جداً." }
+        ]
+      },
+      {
+        inf: "haben", ar: "يملك / لديه",
+        rows: [
+          { p: "ich", v: "habe", de: "Ich habe ein neues Buch.", ar: "لدي كتاب جديد." },
+          { p: "du", v: "hast", de: "Hast du heute Zeit?", ar: "هل لديك وقت اليوم؟" },
+          { p: "er/sie/es", v: "hat", de: "Sie hat eine Katze.", ar: "هي لديها قطة." },
+          { p: "wir", v: "haben", de: "Wir haben morgen Unterricht.", ar: "لدينا درس غداً." },
+          { p: "ihr", v: "habt", de: "Ihr habt viele Fragen.", ar: "لديكم أسئلة كثيرة." },
+          { p: "sie/Sie", v: "haben", de: "Sie haben zwei Kinder.", ar: "لديهم طفلان / لديك طفلان." }
+        ]
+      },
+      {
+        inf: "werden", ar: "يصبح / سوف",
+        rows: [
+          { p: "ich", v: "werde", de: "Ich werde bald Arzt.", ar: "سأصبح طبيباً قريباً." },
+          { p: "du", v: "wirst", de: "Du wirst schnell gesund.", ar: "ستتعافى بسرعة." },
+          { p: "er/sie/es", v: "wird", de: "Es wird heute sehr kalt.", ar: "سيصبح الجو بارداً جداً اليوم." },
+          { p: "wir", v: "werden", de: "Wir werden zusammen lernen.", ar: "سوف ندرس معاً." },
+          { p: "ihr", v: "werdet", de: "Ihr werdet gute Lehrer.", ar: "ستصبحون معلمين جيدين." },
+          { p: "sie/Sie", v: "werden", de: "Sie werden morgen ankommen.", ar: "سوف يصلون غداً." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 2,
+    verbs: [
+      {
+        inf: "können", ar: "يستطيع / يقدر",
+        rows: [
+          { p: "ich", v: "kann", de: "Ich kann gut Deutsch sprechen.", ar: "أستطيع التحدث بالألمانية جيداً." },
+          { p: "du", v: "kannst", de: "Kannst du mir bitte helfen?", ar: "هل تستطيع مساعدتي من فضلك؟" },
+          { p: "er/sie/es", v: "kann", de: "Er kann sehr schnell laufen.", ar: "هو يستطيع الركض بسرعة كبيرة." },
+          { p: "wir", v: "können", de: "Wir können heute ins Kino gehen.", ar: "نستطيع الذهاب إلى السينما اليوم." },
+          { p: "ihr", v: "könnt", de: "Ihr könnt jetzt nach Hause gehen.", ar: "تستطيعون الذهاب إلى المنزل الآن." },
+          { p: "sie/Sie", v: "können", de: "Können Sie das bitte wiederholen?", ar: "هل يمكنك تكرار ذلك من فضلك؟" }
+        ]
+      },
+      {
+        inf: "müssen", ar: "يجب أن (إلزام)",
+        rows: [
+          { p: "ich", v: "muss", de: "Ich muss viel für die Prüfung lernen.", ar: "يجب أن أدرس كثيراً للامتحان." },
+          { p: "du", v: "musst", de: "Du musst früh aufstehen.", ar: "يجب أن تستيقظ مبكراً." },
+          { p: "er/sie/es", v: "muss", de: "Er muss heute lange arbeiten.", ar: "يجب عليه العمل طويلاً اليوم." },
+          { p: "wir", v: "müssen", de: "Wir müssen jetzt losgehen.", ar: "يجب أن ننطلق الآن." },
+          { p: "ihr", v: "müsst", de: "Ihr müsst die Hausaufgaben machen.", ar: "يجب عليكم حل الواجبات المنزلية." },
+          { p: "sie/Sie", v: "müssen", de: "Sie müssen hier unterschreiben.", ar: "يجب عليك التوقيع هنا." }
+        ]
+      },
+      {
+        inf: "wollen", ar: "يريد",
+        rows: [
+          { p: "ich", v: "will", de: "Ich will einen Kaffee trinken.", ar: "أريد أن أشرب قهوة." },
+          { p: "du", v: "willst", de: "Was willst du heute essen?", ar: "ماذا تريد أن تأكل اليوم؟" },
+          { p: "er/sie/es", v: "will", de: "Sie will nach Deutschland reisen.", ar: "هي تريد السفر إلى ألمانيا." },
+          { p: "wir", v: "wollen", de: "Wir wollen am Wochenende Fußball spielen.", ar: "نريد لعب كرة القدم في عطلة نهاية الأسبوع." },
+          { p: "ihr", v: "wollt", de: "Wollt ihr mit uns kommen?", ar: "هل تريدون المجيء معنا؟" },
+          { p: "sie/Sie", v: "wollen", de: "Sie wollen ein Haus kaufen.", ar: "هم يريدون شراء منزل." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 3,
+    verbs: [
+      {
+        inf: "sollen", ar: "ينبغي أن (نصيحة / تكليف)",
+        rows: [
+          { p: "ich", v: "soll", de: "Soll ich das Fenster öffnen?", ar: "هل ينبغي أن أفتح النافذة؟" },
+          { p: "du", v: "sollst", de: "Du sollst mehr Wasser trinken.", ar: "ينبغي أن تشرب المزيد من الماء." },
+          { p: "er/sie/es", v: "soll", de: "Er soll den Arzt anrufen.", ar: "ينبغي عليه الاتصال بالطبيب." },
+          { p: "wir", v: "sollen", de: "Wir sollen pünktlich sein.", ar: "ينبغي أن نكون في الموعد المحدد." },
+          { p: "ihr", v: "sollt", de: "Ihr sollt den Text lesen.", ar: "ينبغي عليكم قراءة النص." },
+          { p: "sie/Sie", v: "sollen", de: "Sie sollen diese Tabletten nehmen.", ar: "ينبغي عليك تناول هذه الأقراص." }
+        ]
+      },
+      {
+        inf: "dürfen", ar: "يُسمح له بـ",
+        rows: [
+          { p: "ich", v: "darf", de: "Darf ich hier sitzen?", ar: "هل يسمح لي بالجلوس هنا؟" },
+          { p: "du", v: "darfst", de: "Du darfst hier nicht parken.", ar: "لا يسمح لك بركن السيارة هنا." },
+          { p: "er/sie/es", v: "darf", de: "Das Kind darf heute länger spielen.", ar: "يسمح للطفل باللعب لفترة أطول اليوم." },
+          { p: "wir", v: "dürfen", de: "Wir dürfen im Museum nicht fotografieren.", ar: "لا يسمح لنا بالتصوير في المتحف." },
+          { p: "ihr", v: "dürft", de: "Ihr dürft jetzt Pause machen.", ar: "يسمح لكم بأخذ استراحة الآن." },
+          { p: "sie/Sie", v: "dürfen", de: "Hier dürfen Sie nicht rauchen.", ar: "لا يسمح لك بالتدخين هنا." }
+        ]
+      },
+      {
+        inf: "mögen", ar: "يحب / يعجب بـ",
+        rows: [
+          { p: "ich", v: "mag", de: "Ich mag Schokolade sehr.", ar: "أنا أحب الشوكولاتة كثيراً." },
+          { p: "du", v: "magst", de: "Magst du klassische Musik?", ar: "هل تحب الموسيقى الكلاسيكية؟" },
+          { p: "er/sie/es", v: "mag", de: "Er mag keinen Tee.", ar: "هو لا يحب الشاي." },
+          { p: "wir", v: "mögen", de: "Wir mögen unsere Deutschlehrerin.", ar: "نحن نحب معلمة اللغة الألمانية لدينا." },
+          { p: "ihr", v: "mögt", de: "Mögt ihr Pizza mit Käse?", ar: "هل تحبون البيتزا بالجبن؟" },
+          { p: "sie/Sie", v: "mögen", de: "Sie mögen den Sommer.", ar: "هم يحبون فصل الصيف." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 4,
+    verbs: [
+      {
+        inf: "möchten", ar: "يودّ / يرغب (بأدب)",
+        rows: [
+          { p: "ich", v: "möchte", de: "Ich möchte ein Glas Wasser, bitte.", ar: "أود كوباً من الماء من فضلك." },
+          { p: "du", v: "möchtest", de: "Was möchtest du trinken?", ar: "ماذا تود أن تشرب؟" },
+          { p: "er/sie/es", v: "möchte", de: "Sie möchte eine Fahrkarte kaufen.", ar: "هي تود شراء تذكرة سفر." },
+          { p: "wir", v: "möchten", de: "Wir möchten einen Tisch reservieren.", ar: "نود حجز طاولة." },
+          { p: "ihr", v: "möchtet", de: "Möchtet ihr noch etwas Kuchen?", ar: "هل تودون المزيد من الكعك؟" },
+          { p: "sie/Sie", v: "möchten", de: "Möchten Sie bezahlen?", ar: "هل تود حضرتك الدفع؟" }
+        ]
+      },
+      {
+        inf: "machen", ar: "يفعل / يعمل / يصنع",
+        rows: [
+          { p: "ich", v: "mache", de: "Ich mache jeden Tag Sport.", ar: "أمارس الرياضة كل يوم." },
+          { p: "du", v: "machst", de: "Was machst du am Abend?", ar: "ماذا تفعل في المساء؟" },
+          { p: "er/sie/es", v: "macht", de: "Er macht jetzt seine Arbeit.", ar: "هو يقوم بعمله الآن." },
+          { p: "wir", v: "machen", de: "Wir machen im Sommer Urlaub.", ar: "نأخذ إجازة في الصيف." },
+          { p: "ihr", v: "macht", de: "Ihr macht das wirklich gut.", ar: "أنتم تفعلون ذلك بشكل جيد حقاً." },
+          { p: "sie/Sie", v: "machen", de: "Sie machen einen Sprachkurs.", ar: "هم يأخذون دورة لغة." }
+        ]
+      },
+      {
+        inf: "gehen", ar: "يذهب (مشياً)",
+        rows: [
+          { p: "ich", v: "gehe", de: "Ich gehe zu Fuß zur Schule.", ar: "أذهب سيراً على الأقدام إلى المدرسة." },
+          { p: "du", v: "gehst", de: "Wohin gehst du jetzt?", ar: "إلى أين تذهب الآن؟" },
+          { p: "er/sie/es", v: "geht", de: "Wie geht es dir?", ar: "كيف حالك؟" },
+          { p: "wir", v: "gehen", de: "Wir gehen im Park spazieren.", ar: "نذهب للتنزه في الحديقة." },
+          { p: "ihr", v: "geht", de: "Geht ihr heute einkaufen?", ar: "هل تذهبون للتسوق اليوم؟" },
+          { p: "sie/Sie", v: "gehen", de: "Sie gehen um acht Uhr schlafen.", ar: "هم يذهبون للنوم في الساعة الثامنة." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5,
+    verbs: [
+      {
+        inf: "kommen", ar: "يأتي",
+        rows: [
+          { p: "ich", v: "komme", de: "Ich komme aus Bagdad.", ar: "أنا آتي من بغداد (أنا من بغداد)." },
+          { p: "du", v: "kommst", de: "Woher kommst du?", ar: "من أين أنت؟" },
+          { p: "er/sie/es", v: "kommt", de: "Der Zug kommt um zehn Uhr.", ar: "يصل القطار في الساعة العاشرة." },
+          { p: "wir", v: "kommen", de: "Wir kommen gern zur Party.", ar: "نأتي بكل سرور إلى الحفلة." },
+          { p: "ihr", v: "kommt", de: "Wann kommt ihr zurück?", ar: "متى ستعودون؟" },
+          { p: "sie/Sie", v: "kommen", de: "Woher kommen Sie?", ar: "من أين حضرتك؟" }
+        ]
+      },
+      {
+        inf: "wohnen", ar: "يسكن / يقيم",
+        rows: [
+          { p: "ich", v: "wohne", de: "Ich wohne in Berlin.", ar: "أسكن في برلين." },
+          { p: "du", v: "wohnst", de: "Wo wohnst du genau?", ar: "أين تسكن بالضبط؟" },
+          { p: "er/sie/es", v: "wohnt", de: "Sie wohnt in einer großen Wohnung.", ar: "هي تسكن في شقة كبيرة." },
+          { p: "wir", v: "wohnen", de: "Wir wohnen im dritten Stock.", ar: "نسكن في الطابق الثالث." },
+          { p: "ihr", v: "wohnt", de: "Wohnt ihr noch bei euren Eltern?", ar: "هل ما زلتم تسكنون عند والديكم؟" },
+          { p: "sie/Sie", v: "wohnen", de: "Wo wohnen Sie?", ar: "أين تسكن حضرتك؟" }
+        ]
+      },
+      {
+        inf: "leben", ar: "يعيش",
+        rows: [
+          { p: "ich", v: "lebe", de: "Ich lebe seit zwei Jahren in Deutschland.", ar: "أعيش في ألمانيا منذ عامين." },
+          { p: "du", v: "lebst", de: "Du lebst sehr gesund.", ar: "أنت تعيش حياة صحية جداً." },
+          { p: "er/sie/es", v: "lebt", de: "Mein Großvater lebt auf dem Land.", ar: "جدي يعيش في الريف." },
+          { p: "wir", v: "leben", de: "Wir leben glücklich zusammen.", ar: "نحن نعيش بسعادة معاً." },
+          { p: "ihr", v: "lebt", de: "Ihr lebt in einer schönen Stadt.", ar: "أنتم تعيشون في مدينة جميلة." },
+          { p: "sie/Sie", v: "leben", de: "Viele Tiere leben im Wald.", ar: "تعيش حيوانات كثيرة في الغابة." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 6,
+    verbs: [
+      {
+        inf: "heißen", ar: "يُدعى / يُسمى",
+        rows: [
+          { p: "ich", v: "heiße", de: "Ich heiße Ali Khalil.", ar: "اسمي علي خليل." },
+          { p: "du", v: "heißt", de: "Wie heißt du?", ar: "ما اسمك؟" },
+          { p: "er/sie/es", v: "heißt", de: "Wie heißt das auf Deutsch?", ar: "ماذا يسمى هذا بالألمانية؟" },
+          { p: "wir", v: "heißen", de: "Wir heißen Sara und Omar.", ar: "أسماؤنا سارة وعمر." },
+          { p: "ihr", v: "heißt", de: "Wie heißt ihr beide?", ar: "ما اسماكما أنتما الاثنان؟" },
+          { p: "sie/Sie", v: "heißen", de: "Wie heißen Sie, bitte?", ar: "ما اسم حضرتك من فضلك؟" }
+        ]
+      },
+      {
+        inf: "sprechen", ar: "يتحدث / يتكلم",
+        rows: [
+          { p: "ich", v: "spreche", de: "Ich spreche Arabisch und Deutsch.", ar: "أتحدث العربية والألمانية." },
+          { p: "du", v: "sprichst", de: "Du sprichst sehr deutlich.", ar: "أنت تتحدث بوضوح شديد." },
+          { p: "er/sie/es", v: "spricht", de: "Er spricht drei Sprachen.", ar: "هو يتحدث ثلاث لغات." },
+          { p: "wir", v: "sprechen", de: "Wir sprechen im Kurs nur Deutsch.", ar: "نتحدث في الدورة بالألمانية فقط." },
+          { p: "ihr", v: "sprecht", de: "Ihr sprecht zu schnell.", ar: "أنتم تتحدثون بسرعة زائدة." },
+          { p: "sie/Sie", v: "sprechen", de: "Sprechen Sie Englisch?", ar: "هل تتحدث حضرتك الإنجليزية؟" }
+        ]
+      },
+      {
+        inf: "lernen", ar: "يتعلم / يدرس",
+        rows: [
+          { p: "ich", v: "lerne", de: "Ich lerne jeden Tag neue Wörter.", ar: "أتعلم كلمات جديدة كل يوم." },
+          { p: "du", v: "lernst", de: "Du lernst sehr schnell.", ar: "أنت تتعلم بسرعة كبيرة." },
+          { p: "er/sie/es", v: "lernt", de: "Sie lernt Deutsch für den Beruf.", ar: "هي تتعلم الألمانية من أجل العمل." },
+          { p: "wir", v: "lernen", de: "Wir lernen zusammen in der Bibliothek.", ar: "ندرس معاً في المكتبة." },
+          { p: "ihr", v: "lernt", de: "Lernt ihr für die Prüfung?", ar: "هل تدرسون من أجل الامتحان؟" },
+          { p: "sie/Sie", v: "lernen", de: "Die Kinder lernen lesen und schreiben.", ar: "يتعلم الأطفال القراءة والكتابة." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 7,
+    verbs: [
+      {
+        inf: "studieren", ar: "يدرس (دراسة جامعية)",
+        rows: [
+          { p: "ich", v: "studiere", de: "Ich studiere Medizin an der Universität.", ar: "أدرس الطب في الجامعة." },
+          { p: "du", v: "studierst", de: "Was studierst du?", ar: "ماذا تدرس في الجامعة؟" },
+          { p: "er/sie/es", v: "studiert", de: "Mein Bruder studiert Informatik.", ar: "أخي يدرس علوم الحاسوب." },
+          { p: "wir", v: "studieren", de: "Wir studieren in München.", ar: "ندرس في جامعة ميونخ." },
+          { p: "ihr", v: "studiert", de: "Wie lange studiert ihr schon?", ar: "منذ متى وأنتم تدرسون في الجامعة؟" },
+          { p: "sie/Sie", v: "studieren", de: "Viele Studenten studieren hier.", ar: "يدرس الكثير من الطلاب هنا." }
+        ]
+      },
+      {
+        inf: "arbeiten", ar: "يعمل",
+        rows: [
+          { p: "ich", v: "arbeite", de: "Ich arbeite bei einer großen Firma.", ar: "أعمل في شركة كبيرة." },
+          { p: "du", v: "arbeitest", de: "Wo arbeitest du?", ar: "أين تعمل؟" },
+          { p: "er/sie/es", v: "arbeitet", de: "Mein Vater arbeitet als Ingenieur.", ar: "والدي يعمل كمهندس." },
+          { p: "wir", v: "arbeiten", de: "Wir arbeiten von Montag bis Freitag.", ar: "نعمل من الإثنين إلى الجمعة." },
+          { p: "ihr", v: "arbeitet", de: "Arbeitet ihr auch am Samstag?", ar: "هل تعملون يوم السبت أيضاً؟" },
+          { p: "sie/Sie", v: "arbeiten", de: "Sie arbeiten im Krankenhaus.", ar: "هم يعملون في المستشفى." }
+        ]
+      },
+      {
+        inf: "essen", ar: "يأكل",
+        rows: [
+          { p: "ich", v: "esse", de: "Ich esse gern Obst und Gemüse.", ar: "أحب أكل الفواكه والخضروات." },
+          { p: "du", v: "isst", de: "Isst du gern Fisch?", ar: "هل تحب أكل السمك؟" },
+          { p: "er/sie/es", v: "isst", de: "Das Kind isst einen Apfel.", ar: "يأكل الطفل تفاحة." },
+          { p: "wir", v: "essen", de: "Wir essen zusammen zu Mittag.", ar: "نتناول طعام الغداء معاً." },
+          { p: "ihr", v: "esst", de: "Esst ihr kein Fleisch?", ar: "ألا تأكلون اللحم؟" },
+          { p: "sie/Sie", v: "essen", de: "Sie essen im Restaurant.", ar: "هم يأكلون في المطعم." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 8,
+    verbs: [
+      {
+        inf: "trinken", ar: "يشرب",
+        rows: [
+          { p: "ich", v: "trinke", de: "Ich trinke morgens immer Tee.", ar: "أشرب الشاي دائماً في الصباح." },
+          { p: "du", v: "trinkst", de: "Trinkst du Kaffee mit Milch?", ar: "هل تشرب القهوة بالحليب؟" },
+          { p: "er/sie/es", v: "trinkt", de: "Er trinkt viel Mineralwasser.", ar: "هو يشرب الكثير من المياه المعدنية." },
+          { p: "wir", v: "trinken", de: "Wir trinken frischen Orangensaft.", ar: "نشرب عصير البرتقال الطازج." },
+          { p: "ihr", v: "trinkt", de: "Ihr trinkt zu wenig Wasser.", ar: "أنتم تشربون القليل جداً من الماء." },
+          { p: "sie/Sie", v: "trinken", de: "Sie trinken gern Apfelsaft.", ar: "هم يحبون شرب عصير التفاح." }
+        ]
+      },
+      {
+        inf: "schlafen", ar: "ينام",
+        rows: [
+          { p: "ich", v: "schlafe", de: "Ich schlafe acht Stunden pro Nacht.", ar: "أنام ثماني ساعات في الليلة." },
+          { p: "du", v: "schläfst", de: "Schläfst du schon?", ar: "هل أنت نائم بالفعل؟" },
+          { p: "er/sie/es", v: "schläft", de: "Das Baby schläft ruhig.", ar: "الطفل الرضيع ينام بهدوء." },
+          { p: "wir", v: "schlafen", de: "Am Sonntag schlafen wir lange.", ar: "يوم الأحد ننام طويلاً." },
+          { p: "ihr", v: "schlaft", de: "Schlaft ihr gut in dem neuen Bett?", ar: "هل تنامون جيداً في السرير الجديد؟" },
+          { p: "sie/Sie", v: "schlafen", de: "Die Katzen schlafen den ganzen Tag.", ar: "تنام القطط طوال اليوم." }
+        ]
+      },
+      {
+        inf: "lesen", ar: "يقرأ",
+        rows: [
+          { p: "ich", v: "lese", de: "Ich lese abends gern ein Buch.", ar: "أحب قراءة كتاب في المساء." },
+          { p: "du", v: "liest", de: "Liest du oft Zeitung?", ar: "هل تقرأ الصحيفة غالباً؟" },
+          { p: "er/sie/es", v: "liest", de: "Sie liest eine E-Mail.", ar: "هي تقرأ رسالة بريد إلكتروني." },
+          { p: "wir", v: "lesen", de: "Wir lesen zusammen eine Geschichte.", ar: "نقرأ قصة معاً." },
+          { p: "ihr", v: "lest", de: "Lest ihr den Artikel?", ar: "هل تقرأون المقال؟" },
+          { p: "sie/Sie", v: "lesen", de: "Sie lesen viele Bücher.", ar: "هم يقرأون كتباً كثيرة." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 9,
+    verbs: [
+      {
+        inf: "schreiben", ar: "يكتب",
+        rows: [
+          { p: "ich", v: "schreibe", de: "Ich schreibe einen Brief an meinen Freund.", ar: "أكتب رسالة إلى صديقي." },
+          { p: "du", v: "schreibst", de: "Du schreibst sehr schön.", ar: "أنت تكتب بخط جميل جداً." },
+          { p: "er/sie/es", v: "schreibt", de: "Er schreibt eine Nachricht.", ar: "هو يكتب رسالة نصية." },
+          { p: "wir", v: "schreiben", de: "Wir schreiben morgen einen Test.", ar: "سنكتب اختباراً غداً." },
+          { p: "ihr", v: "schreibt", de: "Schreibt bitte die Sätze ins Heft.", ar: "اكتبوا الجمل في الدفتر من فضلكم." },
+          { p: "sie/Sie", v: "schreiben", de: "Sie schreiben die Antworten auf.", ar: "هم يدونون الإجابات." }
+        ]
+      },
+      {
+        inf: "hören", ar: "يسمع / يستمع",
+        rows: [
+          { p: "ich", v: "höre", de: "Ich höre gern Musik.", ar: "أحب الاستماع إلى الموسيقى." },
+          { p: "du", v: "hörst", de: "Hörst du das Geräusch?", ar: "هل تسمع هذا الصوت؟" },
+          { p: "er/sie/es", v: "hört", de: "Er hört morgens Radio.", ar: "هو يستمع إلى الراديو في الصباح." },
+          { p: "wir", v: "hören", de: "Wir hören einen deutschen Podcast.", ar: "نستمع إلى بودكاست ألماني." },
+          { p: "ihr", v: "hört", de: "Hört ihr mir zu?", ar: "هل تستمعون إلي؟" },
+          { p: "sie/Sie", v: "hören", de: "Sie hören die Nachrichten.", ar: "هم يستمعون إلى الأخبار." }
+        ]
+      },
+      {
+        inf: "sehen", ar: "يرى / يشاهد",
+        rows: [
+          { p: "ich", v: "sehe", de: "Ich sehe einen Vogel im Baum.", ar: "أرى طائراً في الشجرة." },
+          { p: "du", v: "siehst", de: "Siehst du das Auto dort?", ar: "هل ترى تلك السيارة هناك؟" },
+          { p: "er/sie/es", v: "sieht", de: "Sie sieht ohne Brille nicht gut.", ar: "هي لا ترى جيداً بدون نظارة." },
+          { p: "wir", v: "sehen", de: "Wir sehen uns morgen wieder.", ar: "نرى بعضنا البعض غداً مرة أخرى." },
+          { p: "ihr", v: "seht", de: "Seht ihr das Schild?", ar: "هل ترون اللافتة؟" },
+          { p: "sie/Sie", v: "sehen", de: "Sie sehen einen Film.", ar: "هم يشاهدون فيلماً." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 10,
+    verbs: [
+      {
+        inf: "verstehen", ar: "يفهم",
+        rows: [
+          { p: "ich", v: "verstehe", de: "Ich verstehe die Frage nicht.", ar: "أنا لا أفهم السؤال." },
+          { p: "du", v: "verstehst", de: "Verstehst du alles?", ar: "هل تفهم كل شيء؟" },
+          { p: "er/sie/es", v: "versteht", de: "Er versteht mich sehr gut.", ar: "هو يفهمني جيداً جداً." },
+          { p: "wir", v: "verstehen", de: "Wir verstehen die Grammatik jetzt.", ar: "نحن نفهم القواعد الآن." },
+          { p: "ihr", v: "versteht", de: "Versteht ihr den Lehrer?", ar: "هل تفهمون المعلم؟" },
+          { p: "sie/Sie", v: "verstehen", de: "Verstehen Sie mich?", ar: "هل تفهمني حضرتك؟" }
+        ]
+      },
+      {
+        inf: "wissen", ar: "يعرف / يعلم (معلومة)",
+        rows: [
+          { p: "ich", v: "weiß", de: "Ich weiß die Antwort nicht.", ar: "أنا لا أعرف الإجابة." },
+          { p: "du", v: "weißt", de: "Weißt du, wie spät es ist?", ar: "هل تعرف كم الساعة الآن؟" },
+          { p: "er/sie/es", v: "weiß", de: "Er weiß seine Telefonnummer.", ar: "هو يعرف رقم هاتفه." },
+          { p: "wir", v: "wissen", de: "Wir wissen den Weg zum Bahnhof.", ar: "نحن نعرف الطريق إلى محطة القطار." },
+          { p: "ihr", v: "wisst", de: "Wisst ihr das Datum?", ar: "هل تعرفون التاريخ؟" },
+          { p: "sie/Sie", v: "wissen", de: "Wissen Sie, wo die Post ist?", ar: "هل تعرف حضرتك أين يقع مكتب البريد؟" }
+        ]
+      },
+      {
+        inf: "kennen", ar: "يعرف (شخصاً / مكاناً)",
+        rows: [
+          { p: "ich", v: "kenne", de: "Ich kenne diesen Mann.", ar: "أنا أعرف هذا الرجل." },
+          { p: "du", v: "kennst", de: "Kennst du die Stadt Hamburg?", ar: "هل تعرف مدينة هامبورغ؟" },
+          { p: "er/sie/es", v: "kennt", de: "Sie kennt viele Leute hier.", ar: "هي تعرف الكثير من الناس هنا." },
+          { p: "wir", v: "kennen", de: "Wir kennen ein gutes Café.", ar: "نحن نعرف مقهى جيداً." },
+          { p: "ihr", v: "kennt", de: "Kennt ihr meine Schwester?", ar: "هل تعرفون أختي؟" },
+          { p: "sie/Sie", v: "kennen", de: "Kennen Sie Herrn Müller?", ar: "هل تعرف حضرتك السيد مولر؟" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 11,
+    verbs: [
+      {
+        inf: "fragen", ar: "يسأل",
+        rows: [
+          { p: "ich", v: "frage", de: "Ich frage den Lehrer.", ar: "أسأل المعلم." },
+          { p: "du", v: "fragst", de: "Warum fragst du mich das?", ar: "لماذا تسألني هذا؟" },
+          { p: "er/sie/es", v: "fragt", de: "Der Tourist fragt nach dem Weg.", ar: "يسأل السائح عن الطريق." },
+          { p: "wir", v: "fragen", de: "Wir fragen an der Information.", ar: "نسأل في مكتب الاستعلامات." },
+          { p: "ihr", v: "fragt", de: "Ihr fragt immer sehr viel.", ar: "أنتم تسألون دائماً كثيراً جداً." },
+          { p: "sie/Sie", v: "fragen", de: "Die Schüler fragen nach den Noten.", ar: "يسأل الطلاب عن الدرجات." }
+        ]
+      },
+      {
+        inf: "antworten", ar: "يجيب / يرد",
+        rows: [
+          { p: "ich", v: "antworte", de: "Ich antworte sofort auf deine Nachricht.", ar: "أرد فوراً على رسالتك." },
+          { p: "du", v: "antwortest", de: "Du antwortest immer sehr höflich.", ar: "أنت تجيب دائماً بأدب شديد." },
+          { p: "er/sie/es", v: "antwortet", de: "Er antwortet nicht auf den Anruf.", ar: "هو لا يرد على المكالمة." },
+          { p: "wir", v: "antworten", de: "Wir antworten auf alle Fragen.", ar: "نجيب على جميع الأسئلة." },
+          { p: "ihr", v: "antwortet", de: "Warum antwortet ihr nicht?", ar: "لماذا لا تجيبون؟" },
+          { p: "sie/Sie", v: "antworten", de: "Sie antworten per E-Mail.", ar: "هم يردون عبر البريد الإلكتروني." }
+        ]
+      },
+      {
+        inf: "sagen", ar: "يقول",
+        rows: [
+          { p: "ich", v: "sage", de: "Ich sage immer die Wahrheit.", ar: "أقول الحقيقة دائماً." },
+          { p: "du", v: "sagst", de: "Was sagst du dazu?", ar: "ماذا تقول في ذلك؟" },
+          { p: "er/sie/es", v: "sagt", de: "Meine Mutter sagt, es regnet.", ar: "تقول أمي إن السماء تمطر." },
+          { p: "wir", v: "sagen", de: "Wir sagen \"Guten Morgen\".", ar: "نقول \"صباح الخير\"." },
+          { p: "ihr", v: "sagt", de: "Sagt mir bitte Bescheid!", ar: "أخبروني من فضلكم!" },
+          { p: "sie/Sie", v: "sagen", de: "Was sagen Sie?", ar: "ماذا تقول حضرتك؟" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 12,
+    verbs: [
+      {
+        inf: "kaufen", ar: "يشتري",
+        rows: [
+          { p: "ich", v: "kaufe", de: "Ich kaufe Brot und Käse.", ar: "أشتري الخبز والجبن." },
+          { p: "du", v: "kaufst", de: "Kaufst du eine neue Jacke?", ar: "هل تشتري سترة جديدة؟" },
+          { p: "er/sie/es", v: "kauft", de: "Sie kauft Blumen für ihre Mutter.", ar: "هي تشتري الزهور لوالدتها." },
+          { p: "wir", v: "kaufen", de: "Wir kaufen im Supermarkt ein.", ar: "نتسوق ونشتري من السوبرماركت." },
+          { p: "ihr", v: "kauft", de: "Kauft ihr die Tickets online?", ar: "هل تشترون التذاكر عبر الإنترنت؟" },
+          { p: "sie/Sie", v: "kaufen", de: "Sie kaufen ein neues Auto.", ar: "هم يشترون سيارة جديدة." }
+        ]
+      },
+      {
+        inf: "verkaufen", ar: "يبيع",
+        rows: [
+          { p: "ich", v: "verkaufe", de: "Ich verkaufe mein altes Fahrrad.", ar: "أبيع دراجتي القديمة." },
+          { p: "du", v: "verkaufst", de: "Verkaufst du deinen Laptop?", ar: "هل تبيع حاسوبك المحمول؟" },
+          { p: "er/sie/es", v: "verkauft", de: "Der Bäcker verkauft frische Brötchen.", ar: "يبيع الخباز لفائف الخبز الطازجة." },
+          { p: "wir", v: "verkaufen", de: "Wir verkaufen Obst auf dem Markt.", ar: "نبيع الفواكه في السوق." },
+          { p: "ihr", v: "verkauft", de: "Verkauft ihr diese Möbel?", ar: "هل تبيعون هذا الأثاث؟" },
+          { p: "sie/Sie", v: "verkaufen", de: "Sie verkaufen Bücher und Zeitungen.", ar: "هم يبيعون الكتب والصحف." }
+        ]
+      },
+      {
+        inf: "bezahlen", ar: "يدفع (مالاً)",
+        rows: [
+          { p: "ich", v: "bezahle", de: "Ich bezahle mit Karte.", ar: "أدفع بالبطاقة." },
+          { p: "du", v: "bezahlst", de: "Bezahlst du bar?", ar: "هل تدفع نقداً؟" },
+          { p: "er/sie/es", v: "bezahlt", de: "Er bezahlt die Rechnung.", ar: "هو يدفع الفاتورة." },
+          { p: "wir", v: "bezahlen", de: "Wir bezahlen an der Kasse.", ar: "ندفع عند صندوق المحاسبة." },
+          { p: "ihr", v: "bezahlt", de: "Bezahlt ihr zusammen oder getrennt?", ar: "هل تدفعون معاً أم بشكل منفصل؟" },
+          { p: "sie/Sie", v: "bezahlen", de: "Sie bezahlen die Miete pünktlich.", ar: "هم يدفعون الإيجار في الموعد المحدد." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 13,
+    verbs: [
+      {
+        inf: "kosten", ar: "يكلّف (سعراً) / يتذوق",
+        rows: [
+          { p: "ich", v: "koste", de: "Ich koste die Suppe.", ar: "أتذوق الحساء." },
+          { p: "du", v: "kostest", de: "Du kostest den Kuchen.", ar: "أنت تتذوق الكعكة." },
+          { p: "er/sie/es", v: "kostet", de: "Wie viel kostet das Buch?", ar: "كم يكلف هذا الكتاب؟" },
+          { p: "wir", v: "kosten", de: "Wir kosten das Essen.", ar: "نتذوق الطعام." },
+          { p: "ihr", v: "kostet", de: "Ihr kostet den Saft.", ar: "أنتم تتذوقون العصير." },
+          { p: "sie/Sie", v: "kosten", de: "Die Schuhe kosten fünfzig Euro.", ar: "يكلف الحذاء خمسين يورو." }
+        ]
+      },
+      {
+        inf: "fahren", ar: "يسافر / يقود / يذهب بمركبة",
+        rows: [
+          { p: "ich", v: "fahre", de: "Ich fahre mit dem Bus zur Arbeit.", ar: "أذهب بالحافلة إلى العمل." },
+          { p: "du", v: "fährst", de: "Fährst du gern Fahrrad?", ar: "هل تحب ركوب الدراجة؟" },
+          { p: "er/sie/es", v: "fährt", de: "Er fährt sehr vorsichtig Auto.", ar: "هو يقود السيارة بحذر شديد." },
+          { p: "wir", v: "fahren", de: "Wir fahren im August ans Meer.", ar: "نسافر في أغسطس إلى البحر." },
+          { p: "ihr", v: "fahrt", de: "Fahrt ihr mit dem Zug?", ar: "هل تسافرون بالقطار؟" },
+          { p: "sie/Sie", v: "fahren", de: "Sie fahren nach Österreich.", ar: "هم يسافرون إلى النمسا." }
+        ]
+      },
+      {
+        inf: "fliegen", ar: "يطير / يسافر جواً",
+        rows: [
+          { p: "ich", v: "fliege", de: "Ich fliege morgen nach Frankfurt.", ar: "أسافر بالطائرة غداً إلى فرانكفورت." },
+          { p: "du", v: "fliegst", de: "Wann fliegst du in den Urlaub?", ar: "متى تسافر جواً في الإجازة؟" },
+          { p: "er/sie/es", v: "fliegt", de: "Das Flugzeug fliegt sehr hoch.", ar: "تطير الطائرة عالياً جداً." },
+          { p: "wir", v: "fliegen", de: "Wir fliegen direkt ohne Umsteigen.", ar: "نسافر جواً بشكل مباشر دون تبديل طائرة." },
+          { p: "ihr", v: "fliegt", de: "Fliegt ihr mit Lufthansa?", ar: "هل تسافرون على متن لوفتهانزا؟" },
+          { p: "sie/Sie", v: "fliegen", de: "Die Vögel fliegen nach Süden.", ar: "تطير الطيور نحو الجنوب." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 14,
+    verbs: [
+      {
+        inf: "laufen", ar: "يركض / يمشي بسرعة",
+        rows: [
+          { p: "ich", v: "laufe", de: "Ich laufe jeden Morgen im Park.", ar: "أركض كل صباح في الحديقة." },
+          { p: "du", v: "läufst", de: "Du läufst wirklich schnell!", ar: "أنت تركض بسرعة حقاً!" },
+          { p: "er/sie/es", v: "läuft", de: "Der Hund läuft hinter dem Ball her.", ar: "يركض الكلب خلف الكرة." },
+          { p: "wir", v: "laufen", de: "Wir laufen zusammen zum Bahnhof.", ar: "نمشي بسرعة معاً إلى محطة القطار." },
+          { p: "ihr", v: "lauft", de: "Lauft nicht so schnell!", ar: "لا تركضوا بهذه السرعة!" },
+          { p: "sie/Sie", v: "laufen", de: "Die Kinder laufen im Garten.", ar: "يركض الأطفال في الحديقة." }
+        ]
+      },
+      {
+        inf: "nehmen", ar: "يأخذ",
+        rows: [
+          { p: "ich", v: "nehme", de: "Ich nehme den Bus um sieben Uhr.", ar: "آخذ الحافلة في الساعة السابعة." },
+          { p: "du", v: "nimmst", de: "Nimmst du Zucker in den Kaffee?", ar: "هل تضع سكراً في القهوة؟" },
+          { p: "er/sie/es", v: "nimmt", de: "Er nimmt eine Tasche mit.", ar: "هو يأخذ حقيبة معه." },
+          { p: "wir", v: "nehmen", de: "Wir nehmen die Suppe als Vorspeise.", ar: "نأخذ الحساء كمقبلات." },
+          { p: "ihr", v: "nehmt", de: "Nehmt bitte Platz!", ar: "تفضلوا بالجلوس من فضلكم!" },
+          { p: "sie/Sie", v: "nehmen", de: "Sie nehmen ein Taxi zum Hotel.", ar: "هم يأخذون سيارة أجرة إلى الفندق." }
+        ]
+      },
+      {
+        inf: "geben", ar: "يعطي",
+        rows: [
+          { p: "ich", v: "gebe", de: "Ich gebe dir meine Adresse.", ar: "أعطيك عنواني." },
+          { p: "du", v: "gibst", de: "Gibst du mir bitte das Salz?", ar: "هل تعطيني الملح من فضلك؟" },
+          { p: "er/sie/es", v: "gibt", de: "Es gibt heute viel zu tun.", ar: "يوجد اليوم الكثير لنفعله." },
+          { p: "wir", v: "geben", de: "Wir geben den Kindern Geschenke.", ar: "نعطي الأطفال هدايا." },
+          { p: "ihr", v: "gebt", de: "Gebt uns bitte eine Chance!", ar: "أعطونا فرصة من فضلكم!" },
+          { p: "sie/Sie", v: "geben", de: "Sie geben einen Deutschkurs.", ar: "هم يعطون دورة في اللغة الألمانية." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 15,
+    verbs: [
+      {
+        inf: "helfen", ar: "يساعد",
+        rows: [
+          { p: "ich", v: "helfe", de: "Ich helfe meiner Mutter in der Küche.", ar: "أساعد أمي في المطبخ." },
+          { p: "du", v: "hilfst", de: "Hilfst du mir bei den Hausaufgaben?", ar: "هل تساعدني في الواجبات المنزلية؟" },
+          { p: "er/sie/es", v: "hilft", de: "Die Medizin hilft gegen Kopfschmerzen.", ar: "الدواء يساعد ضد الصداع." },
+          { p: "wir", v: "helfen", de: "Wir helfen unseren Nachbarn.", ar: "نساعد جيراننا." },
+          { p: "ihr", v: "helft", de: "Helft ihr uns beim Umzug?", ar: "هل تساعدوننا في الانتقال؟" },
+          { p: "sie/Sie", v: "helfen", de: "Sie helfen dem alten Mann.", ar: "هم يساعدون الرجل العجوز." }
+        ]
+      },
+      {
+        inf: "finden", ar: "يجد / يرى (رأياً)",
+        rows: [
+          { p: "ich", v: "finde", de: "Ich finde meinen Schlüssel nicht.", ar: "لا أجد مفتاحي." },
+          { p: "du", v: "findest", de: "Wie findest du den Film?", ar: "ما رأيك في الفيلم؟" },
+          { p: "er/sie/es", v: "findet", de: "Sie findet die Idee super.", ar: "هي ترى أن الفكرة رائعة." },
+          { p: "wir", v: "finden", de: "Wir finden sicher eine Lösung.", ar: "سنجد حلاً بالتأكيد." },
+          { p: "ihr", v: "findet", de: "Findet ihr das Restaurant gut?", ar: "هل تجدون المطعم جيداً؟" },
+          { p: "sie/Sie", v: "finden", de: "Sie finden schnell eine Arbeit.", ar: "هم يجدون عملاً بسرعة." }
+        ]
+      },
+      {
+        inf: "suchen", ar: "يبحث عن",
+        rows: [
+          { p: "ich", v: "suche", de: "Ich suche eine Wohnung im Zentrum.", ar: "أبحث عن شقة في وسط المدينة." },
+          { p: "du", v: "suchst", de: "Was suchst du?", ar: "عمّ تبحث؟" },
+          { p: "er/sie/es", v: "sucht", de: "Er sucht seine Brille.", ar: "هو يبحث عن نظارته." },
+          { p: "wir", v: "suchen", de: "Wir suchen ein Hotel am Meer.", ar: "نبحث عن فندق على البحر." },
+          { p: "ihr", v: "sucht", de: "Sucht ihr den Ausgang?", ar: "هل تبحثون عن المخرج؟" },
+          { p: "sie/Sie", v: "suchen", de: "Sie suchen einen neuen Mitarbeiter.", ar: "هم يبحثون عن موظف جديد." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 16,
+    verbs: [
+      {
+        inf: "brauchen", ar: "يحتاج إلى",
+        rows: [
+          { p: "ich", v: "brauche", de: "Ich brauche Hilfe bei diesem Text.", ar: "أحتاج إلى مساعدة في هذا النص." },
+          { p: "du", v: "brauchst", de: "Brauchst du einen Stift?", ar: "هل تحتاج إلى قلم؟" },
+          { p: "er/sie/es", v: "braucht", de: "Das Auto braucht Benzin.", ar: "تحتاج السيارة إلى بنزين." },
+          { p: "wir", v: "brauchen", de: "Wir brauchen mehr Zeit.", ar: "نحتاج إلى المزيد من الوقت." },
+          { p: "ihr", v: "braucht", de: "Braucht ihr noch etwas?", ar: "هل تحتاجون إلى شيء آخر؟" },
+          { p: "sie/Sie", v: "brauchen", de: "Sie brauchen einen Termin beim Arzt.", ar: "هم يحتاجون إلى موعد عند الطبيب." }
+        ]
+      },
+      {
+        inf: "kochen", ar: "يطبخ",
+        rows: [
+          { p: "ich", v: "koche", de: "Ich koche heute Reis mit Hähnchen.", ar: "أطبخ اليوم أرزاً مع الدجاج." },
+          { p: "du", v: "kochst", de: "Kochst du gern für Gäste?", ar: "هل تحب الطبخ للضيوف؟" },
+          { p: "er/sie/es", v: "kocht", de: "Meine Mutter kocht sehr lecker.", ar: "أمي تطبخ طعاماً لذيذاً جداً." },
+          { p: "wir", v: "kochen", de: "Wir kochen am Abend zusammen.", ar: "نطبخ معاً في المساء." },
+          { p: "ihr", v: "kocht", de: "Was kocht ihr heute?", ar: "ماذا تطبخون اليوم؟" },
+          { p: "sie/Sie", v: "kochen", de: "Sie kochen eine Gemüsesuppe.", ar: "هم يطبخون حساء الخضار." }
+        ]
+      },
+      {
+        inf: "spielen", ar: "يلعب / يعزف",
+        rows: [
+          { p: "ich", v: "spiele", de: "Ich spiele gern Gitarre.", ar: "أحب العزف على الغيتار." },
+          { p: "du", v: "spielst", de: "Spielst du Schach?", ar: "هل تلعب الشطرنج؟" },
+          { p: "er/sie/es", v: "spielt", de: "Das Kind spielt mit seinen Freunden.", ar: "يلعب الطفل مع أصدقائه." },
+          { p: "wir", v: "spielen", de: "Wir spielen jeden Freitag Tennis.", ar: "نلعب التنس كل يوم جمعة." },
+          { p: "ihr", v: "spielt", de: "Spielt ihr Computerspiele?", ar: "هل تلعبون ألعاب الحاسوب؟" },
+          { p: "sie/Sie", v: "spielen", de: "Die Kinder spielen im Hof.", ar: "يلعب الأطفال في الفناء." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 17,
+    verbs: [
+      {
+        inf: "lieben", ar: "يحب",
+        rows: [
+          { p: "ich", v: "liebe", de: "Ich liebe meine Familie sehr.", ar: "أحب عائلتي كثيراً." },
+          { p: "du", v: "liebst", de: "Du liebst Tiere, oder?", ar: "أنت تحب الحيوانات، أليس كذلك؟" },
+          { p: "er/sie/es", v: "liebt", de: "Er liebt seinen Beruf.", ar: "هو يحب مهنته." },
+          { p: "wir", v: "lieben", de: "Wir lieben das Reisen.", ar: "نحن نحب السفر." },
+          { p: "ihr", v: "liebt", de: "Ihr liebt gute Bücher.", ar: "أنتم تحبون الكتب الجيدة." },
+          { p: "sie/Sie", v: "lieben", de: "Eltern lieben ihre Kinder.", ar: "يحب الآباء أطفالهم." }
+        ]
+      },
+      {
+        inf: "bleiben", ar: "يبقى / يمكث",
+        rows: [
+          { p: "ich", v: "bleibe", de: "Ich bleibe heute im Bett.", ar: "أبقى اليوم في السرير." },
+          { p: "du", v: "bleibst", de: "Wie lange bleibst du in Berlin?", ar: "كم ستبقى في برلين؟" },
+          { p: "er/sie/es", v: "bleibt", de: "Das Geschäft bleibt am Sonntag geschlossen.", ar: "يبقى المتجر مغلقاً يوم الأحد." },
+          { p: "wir", v: "bleiben", de: "Wir bleiben drei Tage im Hotel.", ar: "نبقى ثلاثة أيام في الفندق." },
+          { p: "ihr", v: "bleibt", de: "Bleibt ihr noch zum Essen?", ar: "هل ستبقون لتناول الطعام؟" },
+          { p: "sie/Sie", v: "bleiben", de: "Bitte bleiben Sie sitzen!", ar: "يرجى البقاء جالساً!" }
+        ]
+      },
+      {
+        inf: "warten", ar: "ينتظر",
+        rows: [
+          { p: "ich", v: "warte", de: "Ich warte an der Haltestelle auf den Bus.", ar: "أنتظر الحافلة في الموقف." },
+          { p: "du", v: "wartest", de: "Auf wen wartest du?", ar: "من تنتظر؟" },
+          { p: "er/sie/es", v: "wartet", de: "Sie wartet schon seit zehn Minuten.", ar: "هي تنتظر منذ عشر دقائق بالفعل." },
+          { p: "wir", v: "warten", de: "Wir warten vor dem Kino.", ar: "ننتظر أمام السينما." },
+          { p: "ihr", v: "wartet", de: "Wartet bitte kurz auf mich!", ar: "انتظروني قليلاً من فضلكم!" },
+          { p: "sie/Sie", v: "warten", de: "Die Patienten warten im Wartezimmer.", ar: "ينتظر المرضى في غرفة الانتظار." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 18,
+    verbs: [
+      {
+        inf: "öffnen", ar: "يفتح",
+        rows: [
+          { p: "ich", v: "öffne", de: "Ich öffne die Tür für die Gäste.", ar: "أفتح الباب للضيوف." },
+          { p: "du", v: "öffnest", de: "Öffnest du bitte das Buch auf Seite zehn?", ar: "هل تفتح الكتاب على الصفحة العاشرة من فضلك؟" },
+          { p: "er/sie/es", v: "öffnet", de: "Die Bank öffnet um neun Uhr.", ar: "يفتح البنك في الساعة التاسعة." },
+          { p: "wir", v: "öffnen", de: "Wir öffnen alle Fenster.", ar: "نفتح جميع النوافذ." },
+          { p: "ihr", v: "öffnet", de: "Öffnet eure Hefte!", ar: "افتحوا دفاتركم!" },
+          { p: "sie/Sie", v: "öffnen", de: "Die Geschäfte öffnen um acht Uhr.", ar: "تفتح المتاجر في الساعة الثامنة." }
+        ]
+      },
+      {
+        inf: "schließen", ar: "يغلق",
+        rows: [
+          { p: "ich", v: "schließe", de: "Ich schließe die Tür ab.", ar: "أقفل الباب بالمفتاح." },
+          { p: "du", v: "schließt", de: "Schließt du bitte das Fenster? Es ist kalt.", ar: "هل تغلق النافذة من فضلك؟ الجو بارد." },
+          { p: "er/sie/es", v: "schließt", de: "Der Supermarkt schließt um zwanzig Uhr.", ar: "يغلق السوبرماركت في الساعة الثامنة مساءً." },
+          { p: "wir", v: "schließen", de: "Wir schließen die Bücher.", ar: "نغلق الكتب." },
+          { p: "ihr", v: "schließt", de: "Schließt bitte die Augen!", ar: "أغلقوا أعينكم من فضلكم!" },
+          { p: "sie/Sie", v: "schließen", de: "Die Museen schließen am Montag.", ar: "تغلق المتاحف يوم الإثنين." }
+        ]
+      },
+      {
+        inf: "beginnen", ar: "يبدأ",
+        rows: [
+          { p: "ich", v: "beginne", de: "Ich beginne morgen mit dem Deutschkurs.", ar: "أبدأ غداً بدورة اللغة الألمانية." },
+          { p: "du", v: "beginnst", de: "Wann beginnst du deine Arbeit?", ar: "متى تبدأ عملك؟" },
+          { p: "er/sie/es", v: "beginnt", de: "Der Unterricht beginnt um neun Uhr.", ar: "يبدأ الدرس في الساعة التاسعة." },
+          { p: "wir", v: "beginnen", de: "Wir beginnen jetzt mit der Übung.", ar: "نبدأ الآن بالتمرين." },
+          { p: "ihr", v: "beginnt", de: "Beginnt ihr schon ohne mich?", ar: "هل تبدأون بالفعل بدوني؟" },
+          { p: "sie/Sie", v: "beginnen", de: "Die Ferien beginnen nächste Woche.", ar: "تبدأ العطلة الأسبوع القادم." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 19,
+    verbs: [
+      {
+        inf: "anfangen", ar: "يبدأ (فعل منفصل)",
+        rows: [
+          { p: "ich", v: "fange ... an", de: "Ich fange gleich an.", ar: "سأبدأ حالاً." },
+          { p: "du", v: "fängst ... an", de: "Wann fängst du an zu lernen?", ar: "متى تبدأ بالدراسة؟" },
+          { p: "er/sie/es", v: "fängt ... an", de: "Der Film fängt um zwanzig Uhr an.", ar: "يبدأ الفيلم في الساعة الثامنة مساءً." },
+          { p: "wir", v: "fangen ... an", de: "Wir fangen pünktlich an.", ar: "نبدأ في الوقت المحدد." },
+          { p: "ihr", v: "fangt ... an", de: "Fangt bitte mit Aufgabe eins an!", ar: "ابدأوا بالتمرين الأول من فضلكم!" },
+          { p: "sie/Sie", v: "fangen ... an", de: "Sie fangen im September an zu studieren.", ar: "هم يبدأون الدراسة الجامعية في سبتمبر." }
+        ]
+      },
+      {
+        inf: "aufstehen", ar: "يستيقظ / ينهض (فعل منفصل)",
+        rows: [
+          { p: "ich", v: "stehe ... auf", de: "Ich stehe um sechs Uhr auf.", ar: "أستيقظ في الساعة السادسة." },
+          { p: "du", v: "stehst ... auf", de: "Wann stehst du am Wochenende auf?", ar: "متى تستيقظ في عطلة نهاية الأسبوع؟" },
+          { p: "er/sie/es", v: "steht ... auf", de: "Er steht immer sehr früh auf.", ar: "هو يستيقظ دائماً مبكراً جداً." },
+          { p: "wir", v: "stehen ... auf", de: "Wir stehen zusammen auf und frühstücken.", ar: "نستيقظ معاً ونتناول الفطور." },
+          { p: "ihr", v: "steht ... auf", de: "Steht bitte auf, der Lehrer kommt!", ar: "انهضوا من فضلكم، المعلم قادم!" },
+          { p: "sie/Sie", v: "stehen ... auf", de: "Sie stehen um sieben Uhr auf.", ar: "هم يستيقظون في الساعة السابعة." }
+        ]
+      },
+      {
+        inf: "einkaufen", ar: "يتسوق (فعل منفصل)",
+        rows: [
+          { p: "ich", v: "kaufe ... ein", de: "Ich kaufe am Samstag für die Woche ein.", ar: "أتسوق يوم السبت للأسبوع كله." },
+          { p: "du", v: "kaufst ... ein", de: "Kaufst du heute Lebensmittel ein?", ar: "هل تتسوق المواد الغذائية اليوم؟" },
+          { p: "er/sie/es", v: "kauft ... ein", de: "Sie kauft auf dem Markt ein.", ar: "هي تتسوق في السوق." },
+          { p: "wir", v: "kaufen ... ein", de: "Wir kaufen zusammen im Zentrum ein.", ar: "نتسوق معاً في وسط المدينة." },
+          { p: "ihr", v: "kauft ... ein", de: "Wo kauft ihr normalerweise ein?", ar: "أين تتسوقون عادةً؟" },
+          { p: "sie/Sie", v: "kaufen ... ein", de: "Sie kaufen gerne frisches Obst ein.", ar: "هم يحبون تسوق الفواكه الطازجة." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 20,
+    verbs: [
+      {
+        inf: "anrufen", ar: "يتصل هاتفياً (فعل منفصل)",
+        rows: [
+          { p: "ich", v: "rufe ... an", de: "Ich rufe dich heute Abend an.", ar: "سأتصل بك مساء اليوم." },
+          { p: "du", v: "rufst ... an", de: "Rufst du deine Eltern oft an?", ar: "هل تتصل بوالديك غالباً؟" },
+          { p: "er/sie/es", v: "ruft ... an", de: "Er ruft beim Arzt an.", ar: "هو يتصل بعيادة الطبيب." },
+          { p: "wir", v: "rufen ... an", de: "Wir rufen morgen im Büro an.", ar: "سنتصل غداً بالمكتب." },
+          { p: "ihr", v: "ruft ... an", de: "Ruft uns an, wenn ihr ankommt!", ar: "اتصلوا بنا عندما تصلون!" },
+          { p: "sie/Sie", v: "rufen ... an", de: "Sie rufen wegen der Wohnung an.", ar: "هم يتصلون بخصوص الشقة." }
+        ]
+      },
+      {
+        inf: "mitkommen", ar: "يأتي مع / يرافق (فعل منفصل)",
+        rows: [
+          { p: "ich", v: "komme ... mit", de: "Ich komme gern ins Café mit.", ar: "آتي معكم بكل سرور إلى المقهى." },
+          { p: "du", v: "kommst ... mit", de: "Kommst du heute ins Kino mit?", ar: "هل ستأتي معنا إلى السينما اليوم؟" },
+          { p: "er/sie/es", v: "kommt ... mit", de: "Mein Bruder kommt auch mit.", ar: "أخي سيأتي معنا أيضاً." },
+          { p: "wir", v: "kommen ... mit", de: "Wir kommen zur Party mit.", ar: "سنأتي معكم إلى الحفلة." },
+          { p: "ihr", v: "kommt ... mit", de: "Kommt ihr morgen zum Ausflug mit?", ar: "هل ستأتون معنا في الرحلة غداً؟" },
+          { p: "sie/Sie", v: "kommen ... mit", de: "Sie kommen mit uns nach Hause.", ar: "هم يأتون معنا إلى المنزل." }
+        ]
+      },
+      {
+        inf: "fernsehen", ar: "يشاهد التلفاز (فعل منفصل)",
+        rows: [
+          { p: "ich", v: "sehe ... fern", de: "Ich sehe abends selten fern.", ar: "نادراً ما أشاهد التلفاز في المساء." },
+          { p: "du", v: "siehst ... fern", de: "Siehst du heute Abend fern?", ar: "هل ستشاهد التلفاز مساء اليوم؟" },
+          { p: "er/sie/es", v: "sieht ... fern", de: "Mein Opa sieht gern Nachrichten fern.", ar: "جدي يحب مشاهدة الأخبار على التلفاز." },
+          { p: "wir", v: "sehen ... fern", de: "Wir sehen am Wochenende zusammen fern.", ar: "نشاهد التلفاز معاً في عطلة نهاية الأسبوع." },
+          { p: "ihr", v: "seht ... fern", de: "Seht ihr nicht zu viel fern?", ar: "ألا تشاهدون التلفاز أكثر من اللازم؟" },
+          { p: "sie/Sie", v: "sehen ... fern", de: "Die Kinder sehen eine Stunde fern.", ar: "يشاهد الأطفال التلفاز لمدة ساعة." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 21,
+    verbs: [
+      {
+        inf: "frühstücken", ar: "يتناول الفطور",
+        rows: [
+          { p: "ich", v: "frühstücke", de: "Ich frühstücke um sieben Uhr.", ar: "أتناول الفطور في الساعة السابعة." },
+          { p: "du", v: "frühstückst", de: "Was frühstückst du normalerweise?", ar: "ماذا تتناول على الفطور عادةً؟" },
+          { p: "er/sie/es", v: "frühstückt", de: "Er frühstückt immer im Café.", ar: "هو يتناول الفطور دائماً في المقهى." },
+          { p: "wir", v: "frühstücken", de: "Wir frühstücken auf dem Balkon.", ar: "نتناول الفطور في الشرفة." },
+          { p: "ihr", v: "frühstückt", de: "Frühstückt ihr zusammen?", ar: "هل تتناولون الفطور معاً؟" },
+          { p: "sie/Sie", v: "frühstücken", de: "Sie frühstücken Brötchen mit Marmelade.", ar: "هم يتناولون لفائف الخبز بالمربى على الفطور." }
+        ]
+      },
+      {
+        inf: "reisen", ar: "يسافر",
+        rows: [
+          { p: "ich", v: "reise", de: "Ich reise gern in andere Länder.", ar: "أحب السفر إلى بلدان أخرى." },
+          { p: "du", v: "reist", de: "Reist du allein oder mit Freunden?", ar: "هل تسافر وحدك أم مع أصدقاء؟" },
+          { p: "er/sie/es", v: "reist", de: "Sie reist viel für ihre Firma.", ar: "هي تسافر كثيراً من أجل شركتها." },
+          { p: "wir", v: "reisen", de: "Wir reisen im Sommer nach Italien.", ar: "نسافر في الصيف إلى إيطاليا." },
+          { p: "ihr", v: "reist", de: "Wohin reist ihr dieses Jahr?", ar: "إلى أين تسافرون هذا العام؟" },
+          { p: "sie/Sie", v: "reisen", de: "Sie reisen gern mit dem Zug.", ar: "هم يحبون السفر بالقطار." }
+        ]
+      },
+      {
+        inf: "besuchen", ar: "يزور",
+        rows: [
+          { p: "ich", v: "besuche", de: "Ich besuche am Sonntag meine Großeltern.", ar: "أزور جدي وجدتي يوم الأحد." },
+          { p: "du", v: "besuchst", de: "Besuchst du deinen Freund im Krankenhaus?", ar: "هل تزور صديقك في المستشفى؟" },
+          { p: "er/sie/es", v: "besucht", de: "Er besucht einen Abendkurs.", ar: "هو يحضر دورة مسائية." },
+          { p: "wir", v: "besuchen", de: "Wir besuchen das Museum in Berlin.", ar: "نزور المتحف في برلين." },
+          { p: "ihr", v: "besucht", de: "Wann besucht ihr uns wieder?", ar: "متى تزوروننا مرة أخرى؟" },
+          { p: "sie/Sie", v: "besuchen", de: "Sie besuchen ihre Tante in Wien.", ar: "هم يزورون عمتهم في فيينا." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 22,
+    verbs: [
+      {
+        inf: "treffen", ar: "يقابل / يلتقي بـ",
+        rows: [
+          { p: "ich", v: "treffe", de: "Ich treffe heute meine Freunde in der Stadt.", ar: "ألتقي اليوم بأصدقائي في المدينة." },
+          { p: "du", v: "triffst", de: "Wen triffst du am Nachmittag?", ar: "من ستقابل بعد الظهر؟" },
+          { p: "er/sie/es", v: "trifft", de: "Sie trifft ihre Kollegin zum Mittagessen.", ar: "هي تقابل زميلتها لتناول الغداء." },
+          { p: "wir", v: "treffen", de: "Wir treffen uns um fünf Uhr am Bahnhof.", ar: "نلتقي في الساعة الخامسة في محطة القطار." },
+          { p: "ihr", v: "trefft", de: "Wo trefft ihr euch heute?", ar: "أين ستلتقون اليوم؟" },
+          { p: "sie/Sie", v: "treffen", de: "Sie treffen den Chef um zehn Uhr.", ar: "هم يقابلون المدير في الساعة العاشرة." }
+        ]
+      },
+      {
+        inf: "einladen", ar: "يدعو (فعل منفصل)",
+        rows: [
+          { p: "ich", v: "lade ... ein", de: "Ich lade dich zu meinem Geburtstag ein.", ar: "أدعوك إلى عيد ميلادي." },
+          { p: "du", v: "lädst ... ein", de: "Wen lädst du zur Party ein?", ar: "من تدعو إلى الحفلة؟" },
+          { p: "er/sie/es", v: "lädt ... ein", de: "Er lädt uns zum Essen ein.", ar: "هو يدعونا لتناول الطعام." },
+          { p: "wir", v: "laden ... ein", de: "Wir laden unsere Nachbarn zum Kaffee ein.", ar: "ندعو جيراننا لشرب القهوة." },
+          { p: "ihr", v: "ladet ... ein", de: "Ladet ihr auch euren Lehrer ein?", ar: "هل تدعون معلمكم أيضاً؟" },
+          { p: "sie/Sie", v: "laden ... ein", de: "Sie laden alle Freunde zur Hochzeit ein.", ar: "هم يدعون جميع الأصدقاء إلى حفل الزفاف." }
+        ]
+      },
+      {
+        inf: "gratulieren", ar: "يهنئ",
+        rows: [
+          { p: "ich", v: "gratuliere", de: "Ich gratuliere dir herzlich zum Geburtstag!", ar: "أهنئك من القلب بعيد ميلادك!" },
+          { p: "du", v: "gratulierst", de: "Du gratulierst deinem Bruder zur Prüfung.", ar: "أنت تهنئ أخاك على اجتياز الامتحان." },
+          { p: "er/sie/es", v: "gratuliert", de: "Sie gratuliert ihrer Freundin zur Hochzeit.", ar: "هي تهنئ صديقتها بمناسبة الزواج." },
+          { p: "wir", v: "gratulieren", de: "Wir gratulieren euch zum Erfolg.", ar: "نهنئكم على النجاح." },
+          { p: "ihr", v: "gratuliert", de: "Gratuliert ihr dem Gewinner?", ar: "هل تهنئون الفائز؟" },
+          { p: "sie/Sie", v: "gratulieren", de: "Alle Gäste gratulieren dem Brautpaar.", ar: "يهنئ جميع الضيوف العروسين." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 23,
+    verbs: [
+      {
+        inf: "danken", ar: "يشكر",
+        rows: [
+          { p: "ich", v: "danke", de: "Ich danke dir für deine Hilfe.", ar: "أشكرك على مساعدتك." },
+          { p: "du", v: "dankst", de: "Du dankst dem Fahrer freundlich.", ar: "أنت تشكر السائق بلطف." },
+          { p: "er/sie/es", v: "dankt", de: "Er dankt für das schöne Geschenk.", ar: "هو يشكر على الهدية الجميلة." },
+          { p: "wir", v: "danken", de: "Wir danken Ihnen herzlich für die Einladung.", ar: "نشكركم بجزيل الشكر على الدعوة." },
+          { p: "ihr", v: "dankt", de: "Ihr dankt euren Eltern.", ar: "أنتم تشكرون والديكم." },
+          { p: "sie/Sie", v: "danken", de: "Sie danken für die schnelle Antwort.", ar: "هم يشكرون على الرد السريع." }
+        ]
+      },
+      {
+        inf: "glauben", ar: "يعتقد / يظن / يصدق",
+        rows: [
+          { p: "ich", v: "glaube", de: "Ich glaube, es wird heute regnen.", ar: "أعتقد أن السماء ستمطر اليوم." },
+          { p: "du", v: "glaubst", de: "Glaubst du mir das nicht?", ar: "ألا تصدقني في ذلك؟" },
+          { p: "er/sie/es", v: "glaubt", de: "Er glaubt, der Zug hat Verspätung.", ar: "هو يعتقد أن القطار متأخر." },
+          { p: "wir", v: "glauben", de: "Wir glauben an den Erfolg.", ar: "نحن نؤمن بالنجاح." },
+          { p: "ihr", v: "glaubt", de: "Was glaubt ihr?", ar: "ماذا تعتقدون؟" },
+          { p: "sie/Sie", v: "glauben", de: "Sie glauben diese Geschichte nicht.", ar: "هم لا يصدقون هذه القصة." }
+        ]
+      },
+      {
+        inf: "denken", ar: "يفكر",
+        rows: [
+          { p: "ich", v: "denke", de: "Ich denke oft an meine Heimat.", ar: "أفكر كثيراً في وطني." },
+          { p: "du", v: "denkst", de: "Woran denkst du gerade?", ar: "بماذا تفكر الآن؟" },
+          { p: "er/sie/es", v: "denkt", de: "Sie denkt viel über ihre Zukunft nach.", ar: "هي تفكر كثيراً في مستقبلها." },
+          { p: "wir", v: "denken", de: "Wir denken positiv.", ar: "نحن نفكر بإيجابية." },
+          { p: "ihr", v: "denkt", de: "Denkt bitte an den Termin!", ar: "تذكروا الموعد من فضلكم!" },
+          { p: "sie/Sie", v: "denken", de: "Was denken Sie über dieses Thema?", ar: "ما رأي حضرتك في هذا الموضوع؟" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 24,
+    verbs: [
+      {
+        inf: "erklären", ar: "يشرح / يوضح",
+        rows: [
+          { p: "ich", v: "erkläre", de: "Ich erkläre dir die neue Regel.", ar: "أشرح لك القاعدة الجديدة." },
+          { p: "du", v: "erklärst", de: "Du erklärst das sehr einfach.", ar: "أنت تشرح ذلك ببساطة شديدة." },
+          { p: "er/sie/es", v: "erklärt", de: "Der Lehrer erklärt die Grammatik.", ar: "يشرح المعلم القواعد." },
+          { p: "wir", v: "erklären", de: "Wir erklären dem Gast den Weg.", ar: "نوضح للضيف الطريق." },
+          { p: "ihr", v: "erklärt", de: "Erklärt ihr uns das Spiel?", ar: "هل تشرحون لنا اللعبة؟" },
+          { p: "sie/Sie", v: "erklären", de: "Können Sie das Wort bitte erklären?", ar: "هل يمكنك شرح هذه الكلمة من فضلك؟" }
+        ]
+      },
+      {
+        inf: "zeigen", ar: "يُري / يُظهر",
+        rows: [
+          { p: "ich", v: "zeige", de: "Ich zeige dir meine Fotos.", ar: "أريك صوري." },
+          { p: "du", v: "zeigst", de: "Zeigst du mir deinen Pass, bitte?", ar: "هل تريني جواز سفرك من فضلك؟" },
+          { p: "er/sie/es", v: "zeigt", de: "Die Uhr zeigt zwölf Uhr.", ar: "تشير الساعة إلى الثانية عشرة." },
+          { p: "wir", v: "zeigen", de: "Wir zeigen unseren Freunden die Stadt.", ar: "نري أصدقاءنا معالم المدينة." },
+          { p: "ihr", v: "zeigt", de: "Zeigt bitte eure Fahrkarten!", ar: "أظهروا تذاكركم من فضلكم!" },
+          { p: "sie/Sie", v: "zeigen", de: "Sie zeigen uns das neue Haus.", ar: "هم يروننا المنزل الجديد." }
+        ]
+      },
+      {
+        inf: "bringen", ar: "يجلب / يحضر",
+        rows: [
+          { p: "ich", v: "bringe", de: "Ich bringe dir morgen das Buch zurück.", ar: "سأعيد لك الكتاب غداً." },
+          { p: "du", v: "bringst", de: "Bringst du etwas zu trinken mit?", ar: "هل تحضر معك شيئاً للشرب؟" },
+          { p: "er/sie/es", v: "bringt", de: "Der Kellner bringt das Essen.", ar: "يحضر النادل الطعام." },
+          { p: "wir", v: "bringen", de: "Wir bringen die Kinder zur Schule.", ar: "نوصل الأطفال إلى المدرسة." },
+          { p: "ihr", v: "bringt", de: "Bringt ihr einen Kuchen zur Feier?", ar: "هل تحضرون كعكة إلى الاحتفال؟" },
+          { p: "sie/Sie", v: "bringen", de: "Sie bringen gute Nachrichten.", ar: "هم يجلبون أخباراً سارة." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 25,
+    verbs: [
+      {
+        inf: "holen", ar: "يحضر (يذهب ليأتي بشيء)",
+        rows: [
+          { p: "ich", v: "hole", de: "Ich hole schnell zwei Stühle.", ar: "سأحضر كرسيين بسرعة." },
+          { p: "du", v: "holst", de: "Holst du bitte Brot beim Bäcker?", ar: "هل تحضر الخبز من المخبز من فضلك؟" },
+          { p: "er/sie/es", v: "holt", de: "Er holt seine Tochter vom Kindergarten ab.", ar: "هو يأخذ ابنته من الروضة." },
+          { p: "wir", v: "holen", de: "Wir holen die Pakete von der Post.", ar: "نحضر الطرود من مكتب البريد." },
+          { p: "ihr", v: "holt", de: "Holt ihr bitte noch Wasser?", ar: "هل تحضرون المزيد من الماء من فضلكم؟" },
+          { p: "sie/Sie", v: "holen", de: "Sie holen den Arzt.", ar: "هم يحضرون الطبيب." }
+        ]
+      },
+      {
+        inf: "schicken", ar: "يرسل",
+        rows: [
+          { p: "ich", v: "schicke", de: "Ich schicke dir heute die Dokumente.", ar: "سأرسل لك المستندات اليوم." },
+          { p: "du", v: "schickst", de: "Schickst du mir eine SMS?", ar: "هل ترسل لي رسالة نصية؟" },
+          { p: "er/sie/es", v: "schickt", de: "Sie schickt ein Paket nach Hause.", ar: "هي ترسل طرداً إلى الوطن." },
+          { p: "wir", v: "schicken", de: "Wir schicken viele Grüße aus dem Urlaub.", ar: "نرسل تحيات كثيرة من الإجازة." },
+          { p: "ihr", v: "schickt", de: "Schickt ihr die Einladungen per Post?", ar: "هل ترسلون الدعوات بالبريد؟" },
+          { p: "sie/Sie", v: "schicken", de: "Sie schicken die Rechnung per E-Mail.", ar: "هم يرسلون الفاتورة عبر البريد الإلكتروني." }
+        ]
+      },
+      {
+        inf: "bekommen", ar: "يحصل على / يستلم",
+        rows: [
+          { p: "ich", v: "bekomme", de: "Ich bekomme oft Briefe aus dem Ausland.", ar: "أستلم غالباً رسائل من الخارج." },
+          { p: "du", v: "bekommst", de: "Was bekommst du zum Geburtstag?", ar: "على ماذا ستحصل في عيد ميلادك؟" },
+          { p: "er/sie/es", v: "bekommt", de: "Er bekommt nächste Woche seinen Pass.", ar: "سيستلم جواز سفره الأسبوع القادم." },
+          { p: "wir", v: "bekommen", de: "Wir bekommen heute Besuch.", ar: "سيأتينا ضيوف اليوم." },
+          { p: "ihr", v: "bekommt", de: "Ihr bekommt ein Zertifikat nach dem Kurs.", ar: "تحصلون على شهادة بعد الدورة." },
+          { p: "sie/Sie", v: "bekommen", de: "Was bekommen Sie?", ar: "ماذا تطلب حضرتك؟ (في المطعم)" }
+        ]
+      }
+    ]
+  }
+];
+
+let currentLesson = null;
+let quizQuestions = [];
+let currentQIndex = 0;
+let scoreCount = 0;
+let selectedTF = null;
+let orderedWords = [];
+let bankWords = [];
+let retryMode = false;
+let questionSolved = false;
+let savedScores = JSON.parse(localStorage.getItem('a1_verbs_scores') || '{}');
+
+function renderLessonsGrid() {
+  const grid = document.getElementById('lessonsGrid');
+  grid.innerHTML = '';
+  lessonsData.forEach(lesson => {
+    const verbNames = lesson.verbs.map(v => v.inf).join(' • ');
+    const verbArs = lesson.verbs.map(v => v.ar).join(' - ');
+    const bestScore = savedScores[lesson.id];
+    const scoreTag = bestScore !== undefined
+      ? `<span class="lesson-score-badge">النتيجة: ${bestScore}/100</span>`
+      : `<span style="font-size:0.8rem; color:#94a3b8; font-weight:700;">جديد</span>`;
+
+    const card = document.createElement('div');
+    card.className = 'lesson-card';
+    card.onclick = () => openLesson(lesson.id);
+    card.innerHTML = `
+      <div class="lesson-top">
+        <span class="lesson-num">الاختبار ${lesson.id} (صفحة ${lesson.id})</span>
+        ${scoreTag}
+      </div>
+      <div class="lesson-verbs-title">${verbNames}</div>
+      <div class="lesson-verbs-ar">${verbArs}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ==========================================
+// 5. OPEN LESSON & START QUIZ IMMEDIATELY (NO TABLE)
+// ==========================================
+function openLesson(id) {
+  ensureAudio();
+  currentLesson = lessonsData.find(l => l.id === id);
+  document.getElementById('lessonsListView').classList.add('hidden');
+  document.getElementById('lessonActiveView').classList.remove('hidden');
+
+  const verbNames = currentLesson.verbs.map(v => `${v.inf} (${v.ar})`).join(' | ');
+  document.getElementById('activeLessonBadge').textContent = `الدرس ${currentLesson.id} من 25`;
+  document.getElementById('activeLessonHeading').textContent = `اختبار حول فعل: ${verbNames}`;
+
+  startQuizNow();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToLessons() {
+  document.getElementById('lessonActiveView').classList.add('hidden');
+  document.getElementById('lessonsListView').classList.remove('hidden');
+  renderLessonsGrid();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==========================================
+// 6. GENERATE 10 MIXED QUESTIONS PER LESSON
+//    (True/False, Sentence Ordering, Fill-in-the-Blank)
+// ==========================================
+function replaceWordExact(sentence, targetWord, replacement) {
+  const words = sentence.split(' ');
+  let replaced = false;
+  const updated = words.map(w => {
+    const clean = w.replace(/[.?!,]/g, '');
+    const punct = w.slice(clean.length);
+    if (!replaced && clean.toLowerCase() === targetWord.toLowerCase()) {
+      replaced = true;
+      const isCap = clean[0] === clean[0].toUpperCase();
+      const repFormatted = isCap
+        ? replacement.charAt(0).toUpperCase() + replacement.slice(1)
+        : replacement.toLowerCase();
+      return repFormatted + punct;
+    }
+    return w;
+  });
+  return updated.join(' ');
+}
+
+function generateQuestionsForLesson(lesson) {
+  const allRows = [];
+  lesson.verbs.forEach(v => {
+    v.rows.forEach(r => {
+      allRows.push({ ...r, inf: v.inf, infAr: v.ar, allVerbRows: v.rows });
+    });
+  });
+
+  const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+  const picked = shuffle(allRows).slice(0, 10);
+  const questions = [];
+
+  picked.forEach((item, idx) => {
+    const mode = idx % 3; // 0: True/False, 1: Sentence Ordering, 2: Fill in the blank
+
+    if (mode === 0) {
+      // TRUE / FALSE
+      const isTrue = Math.random() < 0.5;
+      let shownSentence = item.de;
+      let explanation = `الجملة صحيحة وتصريف الفعل (${item.inf}) مع الضمير (${item.p}) هو (${item.v}).`;
+
+      if (!isTrue) {
+        const firstWord = item.v.split(' ')[0];
+        const wrongConjs = item.allVerbRows
+          .map(x => x.v.split(' ')[0])
+          .filter(v => v.toLowerCase() !== firstWord.toLowerCase());
+        const wrongV = wrongConjs[0] || (firstWord.toLowerCase() === 'geht' ? 'gehe' : 'geht');
+        shownSentence = replaceWordExact(item.de, firstWord, wrongV);
+        if (shownSentence === item.de) {
+          shownSentence = item.de.replace(/[.?!]$/, '') + " nicht.";
+        }
+        explanation = `التصريف الصحيح للفعل (${item.inf}) مع الضمير (${item.p}) هو (${item.v}) وليس (${wrongV}).`;
+      }
+
+      questions.push({
+        type: 'tf',
+        verbInf: item.inf,
+        arTranslation: item.ar,
+        shownSentence,
+        correctSentence: item.de,
+        isTrue,
+        explanation
+      });
+
+    } else if (mode === 1) {
+      // SENTENCE ORDERING
+      const words = item.de.split(' ');
+      let scrambled = shuffle(words);
+      if (scrambled.join(' ') === item.de && words.length > 1) {
+        scrambled = [...words].reverse();
+      }
+      questions.push({
+        type: 'order',
+        verbInf: item.inf,
+        arTranslation: item.ar,
+        scrambledWords: scrambled,
+        correctSentence: item.de,
+        pronoun: item.p,
+        conj: item.v
+      });
+
+    } else {
+      // FILL IN THE BLANK / WRITE FULL SENTENCE
+      const firstPart = item.v.split(' ')[0];
+      const blankedSentence = replaceWordExact(item.de, firstPart, '______');
+      questions.push({
+        type: 'fill',
+        verbInf: item.inf,
+        arTranslation: item.ar,
+        blankedSentence,
+        correctVerb: firstPart,
+        correctSentence: item.de,
+        pronoun: item.p,
+        fullConj: item.v
+      });
+    }
+  });
+
+  return questions;
+}
+
+function startQuizNow() {
+  quizQuestions = generateQuestionsForLesson(currentLesson);
+  currentQIndex = 0;
+  scoreCount = 0;
+  retryMode = false;
+  questionSolved = false;
+
+  document.getElementById('quizResultArea').classList.add('hidden');
+  document.getElementById('quizQuestionArea').classList.remove('hidden');
+
+  renderCurrentQuestion();
+}
+
+function restartCurrentLesson() {
+  startQuizNow();
+}
+
+function renderCurrentQuestion() {
+  const q = quizQuestions[currentQIndex];
+  selectedTF = null;
+  orderedWords = [];
+  bankWords = q.type === 'order' ? [...q.scrambledWords] : [];
+  retryMode = false;
+  questionSolved = false;
+
+  document.getElementById('qCounterText').textContent = `السؤال ${currentQIndex + 1} من ${quizQuestions.length}`;
+  document.getElementById('liveScoreText').textContent = `النقاط: ${scoreCount * 10} / 100`;
+  document.getElementById('progressFill').style.width = `${(currentQIndex / quizQuestions.length) * 100}%`;
+
+  document.getElementById('feedbackContainer').innerHTML = '';
+  document.getElementById('checkBtn').classList.remove('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+
+  const content = document.getElementById('questionContent');
+
+  if (q.type === 'tf') {
+    content.innerHTML = `
+      <span class="q-type-badge">صح أم خطأ (الفعل: ${q.verbInf})</span>
+      <div class="q-prompt">هل هذه الجملة الألمانية صحيحة نحوياً وتصريفياً؟<br>
+        <span style="color:#a5b4fc; font-size:1rem;">الترجمة المقصودة: ${q.arTranslation}</span>
+      </div>
+      <div class="q-sentence-box">${q.shownSentence}</div>
+      <div class="tf-options">
+        <button class="tf-btn" id="tfTrueBtn" onclick="selectTF(true)">✔️ صح (Richtig)</button>
+        <button class="tf-btn" id="tfFalseBtn" onclick="selectTF(false)">❌ خطأ (Falsch)</button>
+      </div>
+    `;
+  } else if (q.type === 'order') {
+    content.innerHTML = `
+      <span class="q-type-badge">ترتيب الجمل (الفعل: ${q.verbInf})</span>
+      <div class="q-prompt">رتب الكلمات التالية لتكوين الجملة الألمانية الصحيحة المطابقة للملزمة:<br>
+        <span style="color:#a5b4fc; font-size:1rem;">الترجمة: ${q.arTranslation}</span>
+      </div>
+      <div style="font-size:0.9rem; color:#94a3b8; margin-bottom:6px; font-weight:700;">جملتك المرتبة (اضغط على الكلمة لإزالتها):</div>
+      <div class="answer-dropzone" id="answerDropzone"></div>
+      <div style="font-size:0.9rem; color:#94a3b8; margin-bottom:6px; font-weight:700;">بنك الكلمات (اضغط على الكلمة لإضافتها):</div>
+      <div class="word-bank" id="wordBank"></div>
+    `;
+    renderOrderChips();
+  } else if (q.type === 'fill') {
+    content.innerHTML = `
+      <span class="q-type-badge">إكمال الفراغ وكتابة الجملة بدقة (الفعل: ${q.verbInf})</span>
+      <div class="q-prompt">أكمل الفراغ بتصريف الفعل الصحيح واكتب <strong>الجملة كاملة</strong> بدقة (انتبه للأحرف الكبيرة والصغيرة والنقطة أو علامة الاستفهام):<br>
+        <span style="color:#a5b4fc; font-size:1rem;">الترجمة: ${q.arTranslation}</span>
+      </div>
+      <div class="q-sentence-box">${q.blankedSentence}</div>
+      <input type="text" id="userSentenceInput" class="answer-input" placeholder="اكتب الجملة الألمانية كاملة هنا..." autocomplete="off" spellcheck="false">
+    `;
+    setTimeout(() => {
+      const inp = document.getElementById('userSentenceInput');
+      if (inp) {
+        inp.focus();
+        inp.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' && !questionSolved) {
+            checkCurrentAnswer();
+          }
+        });
+      }
+    }, 50);
+  }
+}
+
+function selectTF(val) {
+  if (questionSolved) return;
+  selectedTF = val;
+  document.getElementById('tfTrueBtn').classList.toggle('selected', val === true);
+  document.getElementById('tfFalseBtn').classList.toggle('selected', val === false);
+}
+
+function renderOrderChips() {
+  const dropzone = document.getElementById('answerDropzone');
+  const bank = document.getElementById('wordBank');
+  if (!dropzone || !bank) return;
+
+  dropzone.innerHTML = '';
+  orderedWords.forEach((w, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'word-chip';
+    btn.textContent = w;
+    btn.onclick = () => {
+      if (questionSolved) return;
+      orderedWords.splice(idx, 1);
+      bankWords.push(w);
+      renderOrderChips();
+    };
+    dropzone.appendChild(btn);
+  });
+
+  bank.innerHTML = '';
+  bankWords.forEach((w, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'word-chip';
+    btn.style.background = 'linear-gradient(135deg, rgb(var(--c2)), rgb(var(--c1)))';
+    btn.textContent = w;
+    btn.onclick = () => {
+      if (questionSolved) return;
+      bankWords.splice(idx, 1);
+      orderedWords.push(w);
+      renderOrderChips();
+    };
+    bank.appendChild(btn);
+  });
+}
+
+// ==========================================
+// 7. STRICT ERROR ANALYZER (CASE, PUNCTUATION, CONJUGATION, SPELLING)
+// ==========================================
+function analyzeSentenceErrors(userRaw, expected, q) {
+  const user = normalizeQuotes(userRaw.trim());
+  const reasons = [];
+
+  if (!user) {
+    reasons.push("لم تقم بكتابة أي إجابة في الخانة.");
+    return reasons;
+  }
+
+  // 1. Check ending punctuation (. or ?)
+  const expectedEnd = expected.slice(-1);
+  const userEnd = user.slice(-1);
+  if ((expectedEnd === '.' || expectedEnd === '?') && userEnd !== expectedEnd) {
+    if (expectedEnd === '.') {
+      reasons.push("نسيت وضع النقطة (.) في نهاية الجملة الألمانية، أو وضعت علامة ترقيم خاطئة.");
+    } else {
+      reasons.push("هذه جملة استفهامية ونسيت وضع علامة الاستفهام (?) في نهايتها.");
+    }
+  }
+
+  const cleanExpectedWords = expected.replace(/[.?!,]/g, '').split(/\s+/);
+  const cleanUserWords = user.replace(/[.?!,]/g, '').split(/\s+/);
+
+  // 2. Check Capitalization (الأحرف الكبيرة والصغيرة)
+  cleanExpectedWords.forEach((expW, i) => {
+    const usrW = cleanUserWords[i];
+    if (usrW && usrW.toLowerCase() === expW.toLowerCase() && usrW !== expW) {
+      if (i === 0 && expW[0] === expW[0].toUpperCase() && usrW[0] === usrW[0].toLowerCase()) {
+        reasons.push(`خطأ في الأحرف الكبيرة والصغيرة: بدأت الجملة بحرف صغير (${usrW})، ويجب أن تبدأ الجملة دائماً بحرف كبير (${expW}).`);
+      } else if (expW[0] === expW[0].toUpperCase() && usrW[0] === usrW[0].toLowerCase()) {
+        reasons.push(`خطأ في الأحرف الكبيرة (Großschreibung): الكلمة (${expW}) اسم في اللغة الألمانية ويجب أن يبدأ أول حرف منها بحرف كبير وليس (${usrW}).`);
+      } else if (expW[0] === expW[0].toLowerCase() && usrW[0] === usrW[0].toUpperCase()) {
+        reasons.push(`خطأ في الأحرف الصغيرة (Kleinschreibung): الكلمة (${expW}) ليست اسماً ولا تقع في بداية الجملة، لذا يجب كتابتها بحرف صغير وليس (${usrW}).`);
+      } else {
+        reasons.push(`خطأ في حالة الأحرف (كبيرة/صغيرة) في الكلمة (${usrW})، والصحيح هو (${expW}).`);
+      }
+    }
+  });
+
+  // 3. Check Verb Conjugation (تصريف الفعل)
+  if (q.correctVerb) {
+    const hasCorrectVerb = cleanUserWords.some(w => w.toLowerCase() === q.correctVerb.toLowerCase());
+    if (!hasCorrectVerb) {
+      reasons.push(`خطأ في تصريف الفعل (${q.verbInf}): مع الضمير (${q.pronoun}) يجب أن يكون تصريف الفعل هو (${q.fullConj}).`);
+    }
+  }
+
+  // 4. Check Spelling / Word Count (الإملاء أو نقص الكلمات)
+  if (cleanUserWords.length !== cleanExpectedWords.length) {
+    reasons.push(`عدد الكلمات غير مطابق للجملة المطلوبة (كتبت ${cleanUserWords.length} كلمات، والمطلوب ${cleanExpectedWords.length} كلمات).`);
+  } else {
+    cleanExpectedWords.forEach((expW, i) => {
+      const usrW = cleanUserWords[i];
+      if (usrW && usrW.toLowerCase() !== expW.toLowerCase()) {
+        if (!q.correctVerb || expW.toLowerCase() !== q.correctVerb.toLowerCase()) {
+          reasons.push(`خطأ إملائي في الكلمة (${usrW})؛ التهجئة الصحيحة لها هي (${expW}).`);
+        }
+      }
+    });
+  }
+
+  if (reasons.length === 0 && user !== expected) {
+    reasons.push("يوجد اختلاف بسيط في المسافات أو علامات الترقيم مقارنة بالجملة القياسية.");
+  }
+
+  return reasons;
+}
+
+// ==========================================
+// 8. CHECK ANSWER & DISPLAY FEEDBACK
+// ==========================================
+function normalizeQuotes(s) {
+  return s.replace(/[\u201C\u201D\u201E\u00AB\u00BB]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ');
+}
+
+function showWrong(banner, bodyHtml) {
+  playWrongSound();
+  const fbContainer = document.getElementById('feedbackContainer');
+  fbContainer.innerHTML = `
+    <div class="feedback-banner wrong">
+      <span style="font-size:1.5rem;">❌</span>
+      <span>${banner}</span>
+    </div>
+    <div class="correction-box">
+      ${bodyHtml}
+      <p style="margin-top:10px; color:#fde047; font-weight:800;">➡️ اضغط (التالي) للانتقال إلى السؤال التالي.</p>
+    </div>
+  `;
+  finishQuestionStep(false);
+  fbContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function showCorrect(msg) {
+  playCorrectSound();
+  scoreCount++;
+  document.getElementById('feedbackContainer').innerHTML = `
+    <div class="feedback-banner correct">
+      <span style="font-size:1.5rem;">✅</span>
+      <span>${msg}</span>
+    </div>
+  `;
+  finishQuestionStep(true);
+}
+
+function checkCurrentAnswer() {
+  if (questionSolved) return;
+  const q = quizQuestions[currentQIndex];
+  const fbContainer = document.getElementById('feedbackContainer');
+
+  if (q.type === 'tf') {
+    if (selectedTF === null) {
+      fbContainer.innerHTML = `
+        <div class="feedback-banner wrong">
+          <span>⚠️ يرجى اختيار (صح) أو (خطأ) أولاً.</span>
+        </div>
+      `;
+      return;
+    }
+    if (selectedTF === q.isTrue) {
+      showCorrect('إجابة صحيحة! أحسنت.');
+    } else {
+      showWrong('إجابة خاطئة!', `
+        <h4>💡 شرح الخطأ والتصحيح:</h4>
+        <p>${q.explanation}</p>
+        <p>الجملة الصحيحة:</p>
+        <div class="correct-sentence-display">${q.correctSentence}</div>
+      `);
+    }
+
+  } else if (q.type === 'order') {
+    const userBuilt = orderedWords.join(' ').trim();
+    if (!userBuilt) {
+      fbContainer.innerHTML = `
+        <div class="feedback-banner wrong">
+          <span>⚠️ يرجى ترتيب الكلمات أولاً.</span>
+        </div>
+      `;
+      return;
+    }
+    if (userBuilt === q.correctSentence) {
+      showCorrect('ممتاز! ترتيب الجملة صحيح تماماً.');
+    } else {
+      showWrong('ترتيب الجملة غير صحيح!', `
+        <h4>💡 شرح الخطأ وكيف تكون الجملة الصحيحة:</h4>
+        <p>ترتيبك: <span style="direction:ltr; unicode-bidi:embed; font-family:'Poppins',sans-serif;">${userBuilt}</span></p>
+        <p>في الجملة الألمانية يأتي الفاعل (الضمير <strong>${q.pronoun}</strong>) والفعل المصرف (<strong>${q.conj}</strong>) في مكانه الصحيح، وتنتهي الجملة بعلامة الترقيم المناسبة.</p>
+        <p>الجملة الصحيحة هي:</p>
+        <div class="correct-sentence-display">${q.correctSentence}</div>
+      `);
+    }
+
+  } else if (q.type === 'fill') {
+    const inp = document.getElementById('userSentenceInput');
+    const userVal = inp ? inp.value.trim() : '';
+
+    if (normalizeQuotes(userVal) === normalizeQuotes(q.correctSentence)) {
+      if (inp) inp.disabled = true;
+      showCorrect('إجابة مثالية ودقيقة 100%!');
+    } else {
+      if (inp) inp.disabled = true;
+      const errorList = analyzeSentenceErrors(userVal, q.correctSentence, q);
+      const listHtml = errorList.map(err => `<li>${err}</li>`).join('');
+      showWrong('إجابة خاطئة! يوجد خطأ في الجملة التي كتبتها.', `
+        <h4>🔍 تحليل الأخطاء بالتفصيل:</h4>
+        <ul>${listHtml}</ul>
+        <p><strong>هكذا يجب أن تكون الجملة الصحيحة:</strong></p>
+        <div class="correct-sentence-display">${q.correctSentence}</div>
+      `);
+    }
+  }
+}
+
+function finishQuestionStep(wasCorrect) {
+  questionSolved = true;
+  retryMode = false;
+  document.getElementById('liveScoreText').textContent = `النقاط: ${scoreCount * 10} / 100`;
+  document.getElementById('progressFill').style.width = `${((currentQIndex + 1) / quizQuestions.length) * 100}%`;
+  document.getElementById('checkBtn').classList.add('hidden');
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function nextQuestion() {
+  currentQIndex++;
+  if (currentQIndex < quizQuestions.length) {
+    renderCurrentQuestion();
+  } else {
+    showFinalResult();
+  }
+}
+
+function showFinalResult() {
+  document.getElementById('quizQuestionArea').classList.add('hidden');
+  document.getElementById('quizResultArea').classList.remove('hidden');
+
+  const finalScore = scoreCount * 10;
+  savedScores[currentLesson.id] = Math.max(finalScore, savedScores[currentLesson.id] || 0);
+  localStorage.setItem('a1_verbs_scores', JSON.stringify(savedScores));
+
+  document.getElementById('finalScoreNum').textContent = finalScore;
+
+  let msg = '';
+  if (finalScore === 100) {
+    msg = 'علامة كاملة! أتقنت جميع تصريفات وجمل هذا الدرس بامتياز 🌟';
+  } else if (finalScore >= 70) {
+    msg = 'نتيجة رائعة جداً! استمر في التقدم نحو إتقان مستوى A1 💪';
+  } else {
+    msg = 'بداية جيدة! يمكنك إعادة الاختبار لتحقيق 100 📚';
+  }
+
+  document.getElementById('resultTitle').textContent = `نتيجتك في الاختبار ${currentLesson.id}`;
+  document.getElementById('resultSubtitle').textContent = msg;
+}
+
+// ==========================================
+// THEME SWITCHER (10 colours)
+// ==========================================
+function hslToRgb(h, s, l) {
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)].join(', ');
+}
+function makeTheme(name, h, h2, h3, h4, o) {
+  o = o || {};
+  const k = o.k === undefined ? 1 : o.k;
+  const L = o.L || 0;
+  return {
+    name,
+    c1: hslToRgb(h, 72 * k, o.c1l || 52),
+    c2: hslToRgb(h2, 75 * k, o.c2l || 46),
+    c3: hslToRgb(h3, 90 * k, o.c3l || 64),
+    c4: hslToRgb(h4, 85 * k, o.c4l || 70),
+    c5: hslToRgb(h, 85 * k, o.c5l || 66),
+    d1: hslToRgb(h, 50 * k, 10 + L),
+    d2: hslToRgb(h, 45 * k, 18 + L),
+    d3: hslToRgb(h, 50 * k, 23 + L),
+    bg1: hslToRgb(h, 50 * k, 15 + L),
+    bg2: hslToRgb(h, 55 * k, 9 + L),
+    bg3: hslToRgb(h, 60 * k, 5 + L)
+  };
+}
+const THEMES = [
+  { name: 'بنفسجي', c1: '124, 58, 237', c2: '37, 99, 235', c3: '56, 189, 248', c4: '232, 121, 249', c5: '139, 92, 246',
+    d1: '19, 14, 46', d2: '30, 27, 75', d3: '49, 16, 94', bg1: '27, 16, 66', bg2: '13, 8, 38', bg3: '5, 3, 17' },
+  makeTheme('أخضر', 150, 170, 95, 50),
+  makeTheme('أزرق', 218, 235, 195, 265),
+  makeTheme('ماروني', 345, 0, 20, 330, { c1l: 38, c2l: 34, c5l: 58, c3l: 62 }),
+  makeTheme('رمادي', 215, 215, 210, 220, { k: 0.12, L: 7, c1l: 46, c2l: 38, c3l: 78, c4l: 80, c5l: 72 }),
+  makeTheme('بنفسجي فاتح', 285, 255, 310, 330, { c1l: 58, c2l: 52 }),
+  makeTheme('وردي', 330, 300, 345, 320, { c1l: 56, c2l: 52 }),
+  makeTheme('سمائي', 198, 212, 185, 215, { c1l: 48, c2l: 46, c3l: 70 }),
+  makeTheme('أصفر', 45, 28, 55, 38, { c1l: 38, c2l: 34, c3l: 58, c5l: 58 }),
+  makeTheme('أسود خفيف', 0, 0, 0, 0, { k: 0, L: -3, c1l: 34, c2l: 26, c3l: 82, c4l: 70, c5l: 62 })
+];
+function applyTheme(i) {
+  const t = THEMES[i] || THEMES[0];
+  const root = document.documentElement;
+  ['c1','c2','c3','c4','c5','d1','d2','d3','bg1','bg2','bg3'].forEach(key => root.style.setProperty('--' + key, t[key]));
+  document.querySelectorAll('.theme-opt').forEach((el, idx) => el.classList.toggle('active', idx === i));
+  try { localStorage.setItem('a1_theme', String(i)); } catch (e) {}
+}
+(function initThemes() {
+  const panel = document.getElementById('themePanel');
+  const fab = document.getElementById('themeFab');
+  THEMES.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'theme-opt';
+    b.title = t.name;
+    b.innerHTML = `<span class="theme-dot" style="background:linear-gradient(135deg, rgb(${t.c1}), rgb(${t.c2}))"></span><span>${t.name}</span>`;
+    b.onclick = () => { applyTheme(i); panel.classList.remove('open'); };
+    panel.appendChild(b);
+  });
+  fab.onclick = e => { e.stopPropagation(); panel.classList.toggle('open'); };
+  document.addEventListener('click', e => {
+    if (!panel.contains(e.target) && e.target !== fab) panel.classList.remove('open');
+  });
+  let saved = 0;
+  try { saved = parseInt(localStorage.getItem('a1_theme') || '0', 10) || 0; } catch (e) {}
+  applyTheme(saved);
+})();
+
+// Initialize on load
+renderLessonsGrid();
+</script>
+</body>
+</html>
